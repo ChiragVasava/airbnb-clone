@@ -1,14 +1,23 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { Star, ShieldCheck, MessageSquare, GraduationCap, Calendar } from "lucide-react";
-import { listingData } from "@/lib/mockData";
+import { Check, Shield, GraduationCap, PartyPopper } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function MeetHostSection() {
-  const [activeTab, setActiveTab] = useState<"photos" | "amenities" | "reviews" | "location">("photos");
   const { showToast } = useApp();
+
+  const coHosts = [
+    { name: "Sharath", avatar: "/assets/imgi_26_co1-bZEqobfM.jpg" },
+    { name: "Aman Dev Pahwa", avatar: "/assets/imgi_27_default.jpg" },
+    { name: "Maria Karen Priyanka", avatar: "/assets/imgi_28_co3-gtb2OWzN.jpg" },
+    { name: "Simran", avatar: "/assets/imgi_29_default.jpg" },
+    { name: "Pallavi", avatar: "/assets/imgi_23_rev2-BvcI4fYl.jpg" },
+    { name: "Sanyukta", avatar: "/assets/imgi_25_default.jpg" },
+    { name: "Shruti", avatar: "", initial: "S", bg: "bg-pink-100 text-pink-900" },
+    { name: "Amisha", avatar: "", initial: "A", bg: "bg-blue-100 text-blue-900" },
+  ];
 
   return (
     <div className="py-8 border-b border-neutral-200">
@@ -16,106 +25,78 @@ export default function MeetHostSection() {
         Meet your host
       </h3>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        {/* Left Large Host Card */}
-        <div className="md:col-span-6 p-6 border border-neutral-200 rounded-3xl bg-white shadow-sm flex flex-col gap-6">
-          <div className="flex items-center gap-6">
-            <div className="relative shrink-0">
-              <Image
-                src={listingData.host.avatar}
-                alt={listingData.host.name}
-                width={80}
-                height={80}
-                className="rounded-full object-cover border border-neutral-200"
-              />
-              <div className="absolute -bottom-1 -right-1 bg-rose-500 text-white p-1 rounded-full">
-                <ShieldCheck className="w-4 h-4" />
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+        {/* Left White Host Card (Matching Screenshot 023310) */}
+        <div className="md:col-span-5 flex flex-col gap-6">
+          <div className="p-6 border border-neutral-200 rounded-3xl bg-white shadow-md flex items-center justify-between gap-4">
+            <div className="flex flex-col items-center text-center">
+              <div className="relative w-24 h-24 rounded-full overflow-hidden mb-2">
+                <Image
+                  src="/assets/host.jpeg"
+                  alt="Mirashya Homes"
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute bottom-0 right-0 p-1 bg-[#E51E54] text-white rounded-full">
+                  <Check className="w-3.5 h-3.5 stroke-[3]" />
+                </div>
               </div>
-            </div>
-
-            <div>
-              <h4 className="text-2xl font-bold text-neutral-900">
-                {listingData.host.name}
+              <h4 className="text-2xl font-bold text-neutral-900 leading-tight">
+                Mirashya<br />Homes
               </h4>
-              <p className="text-sm text-neutral-500 font-medium mt-0.5">
-                Superhost
-              </p>
+              <span className="text-xs text-neutral-500 font-medium mt-1">Host</span>
             </div>
-          </div>
 
-          {/* Stats Bar */}
-          <div className="grid grid-cols-3 gap-2 border-y border-neutral-200 py-4 text-center">
-            <div>
-              <span className="text-lg font-bold text-neutral-900 block">
-                {listingData.host.reviewsCount}
-              </span>
-              <span className="text-xs text-neutral-500 font-medium">Reviews</span>
-            </div>
-            <div>
-              <div className="flex items-center justify-center gap-0.5 text-lg font-bold text-neutral-900">
-                <span>{listingData.host.rating}</span>
-                <Star className="w-4 h-4 fill-neutral-900 text-neutral-900" />
+            {/* Vertical Divider & Stats */}
+            <div className="h-32 w-[1px] bg-neutral-200" />
+
+            <div className="flex flex-col gap-4 text-left justify-center">
+              <div>
+                <span className="text-xl font-bold text-neutral-900 block">1,463</span>
+                <span className="text-xs text-neutral-500 font-medium">Reviews</span>
               </div>
-              <span className="text-xs text-neutral-500 font-medium">Rating</span>
-            </div>
-            <div>
-              <span className="text-lg font-bold text-neutral-900 block">
-                {listingData.host.yearsHosting}
-              </span>
-              <span className="text-xs text-neutral-500 font-medium">
-                Years hosting
-              </span>
+              <div>
+                <span className="text-xl font-bold text-neutral-900 block">4.68★</span>
+                <span className="text-xs text-neutral-500 font-medium">Rating</span>
+              </div>
+              <div>
+                <span className="text-xl font-bold text-neutral-900 block">2</span>
+                <span className="text-xs text-neutral-500 font-medium">Years hosting</span>
+              </div>
             </div>
           </div>
 
-          {/* Host Tabs Preview */}
-          <div className="flex items-center justify-between border-b border-neutral-200 text-xs font-semibold text-neutral-500 pb-2">
-            {(["photos", "amenities", "reviews", "location"] as const).map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`capitalize transition-colors ${
-                  activeTab === tab
-                    ? "text-neutral-900 border-b-2 border-neutral-900 pb-2 font-bold"
-                    : "hover:text-neutral-900"
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
-
-          {/* Bio Facts */}
-          <div className="flex flex-col gap-3 text-sm text-neutral-700">
+          {/* Sub Facts */}
+          <div className="flex flex-col gap-3 text-sm text-neutral-800 font-medium pl-2">
             <div className="flex items-center gap-3">
-              <Calendar className="w-4 h-4 text-neutral-500 shrink-0" />
+              <PartyPopper className="w-5 h-5 text-neutral-700 shrink-0" />
               <span>Born in the 80s</span>
             </div>
             <div className="flex items-center gap-3">
-              <GraduationCap className="w-4 h-4 text-neutral-500 shrink-0" />
+              <GraduationCap className="w-5 h-5 text-neutral-700 shrink-0" />
               <span>Where I went to school: NICMAR GOA</span>
             </div>
           </div>
         </div>
 
-        {/* Right Host Details & Co-Hosts */}
-        <div className="md:col-span-6 flex flex-col gap-6">
-          {/* Co-Hosts */}
+        {/* Right Details Column */}
+        <div className="md:col-span-7 flex flex-col gap-6">
+          {/* Co-Hosts List */}
           <div>
-            <h4 className="text-sm font-semibold text-neutral-900 mb-3">
-              Co-Hosts
-            </h4>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {listingData.host.coHosts?.map((co, idx) => (
-                <div key={idx} className="flex items-center gap-2">
-                  <Image
-                    src={co.avatar}
-                    alt={co.name}
-                    width={28}
-                    height={28}
-                    className="rounded-full object-cover border border-neutral-200 shrink-0"
-                  />
-                  <span className="text-xs font-medium text-neutral-800 truncate">
+            <h4 className="text-base font-bold text-neutral-900 mb-3">Co-Hosts</h4>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-3 gap-x-4">
+              {coHosts.map((co, idx) => (
+                <div key={idx} className="flex items-center gap-2.5">
+                  {co.avatar ? (
+                    <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-neutral-200">
+                      <Image src={co.avatar} alt={co.name} fill className="object-cover" />
+                    </div>
+                  ) : (
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${co.bg}`}>
+                      {co.initial}
+                    </div>
+                  )}
+                  <span className="text-sm font-medium text-neutral-800 truncate">
                     {co.name}
                   </span>
                 </div>
@@ -123,25 +104,26 @@ export default function MeetHostSection() {
             </div>
           </div>
 
-          {/* Host details */}
-          <div className="flex flex-col gap-1 text-sm text-neutral-700">
-            <h4 className="font-semibold text-neutral-900">Host details</h4>
-            <p>Response rate: {listingData.host.responseRate}</p>
-            <p>Responds {listingData.host.responseTime}</p>
+          {/* Host Details Text */}
+          <div className="flex flex-col gap-1 text-sm text-neutral-800 font-medium">
+            <h4 className="text-base font-bold text-neutral-900">Host details</h4>
+            <p>Response rate: 100%</p>
+            <p>Responds within an hour</p>
           </div>
 
+          {/* Message Host Button */}
           <button
             onClick={() => showToast("Message sent to host!")}
-            className="w-fit px-6 py-3 border border-neutral-900 rounded-xl text-sm font-semibold text-neutral-900 hover:bg-neutral-100 transition-colors flex items-center gap-2"
+            className="w-fit px-6 py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold text-sm rounded-xl transition-colors"
           >
-            <MessageSquare className="w-4 h-4" />
-            <span>Message host</span>
+            Message host
           </button>
 
-          {/* Safety Disclaimer */}
-          <p className="text-xs text-neutral-500 leading-relaxed pt-4 border-t border-neutral-200">
-            To help protect your payment, always use Airbnb to send money and communicate with hosts.
-          </p>
+          {/* Payment Safety Disclaimer */}
+          <div className="flex items-center gap-3 pt-2 text-xs text-neutral-500 leading-relaxed">
+            <Shield className="w-5 h-5 text-neutral-400 shrink-0" />
+            <span>To help protect your payment, always use Airbnb to send money and communicate with hosts.</span>
+          </div>
         </div>
       </div>
     </div>

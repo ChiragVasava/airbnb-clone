@@ -1,54 +1,138 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Logo from "./Logo";
+import SearchBar from "./SearchBar";
 import UserMenu from "./UserMenu";
-import { Search } from "lucide-react";
-import Image from "next/image";
+import { Star } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function Header() {
+  const [showScrollNav, setShowScrollNav] = useState(false);
+  const [activeTab, setActiveTab] = useState<"photos" | "amenities" | "reviews" | "location">("photos");
   const { showToast } = useApp();
 
-  const handleSearchClick = () => {
-    showToast("Search is not available on this listing page.");
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 550) {
+        setShowScrollNav(true);
+      } else {
+        setShowScrollNav(false);
+      }
+
+      // Update active section scrollspy
+      const amenitiesEl = document.getElementById("section-amenities");
+      const reviewsEl = document.getElementById("section-reviews");
+      const locationEl = document.getElementById("section-location");
+
+      const scrollY = window.scrollY + 120;
+
+      if (locationEl && scrollY >= locationEl.offsetTop) {
+        setActiveTab("location");
+      } else if (reviewsEl && scrollY >= reviewsEl.offsetTop) {
+        setActiveTab("reviews");
+      } else if (amenitiesEl && scrollY >= amenitiesEl.offsetTop) {
+        setActiveTab("amenities");
+      } else {
+        setActiveTab("photos");
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToSection = (id: string, tab: typeof activeTab) => {
+    setActiveTab(tab);
+    if (id === "section-photos") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const element = document.getElementById(id);
+    if (element) {
+      const yOffset = -90;
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-neutral-200">
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
-        {/* Logo */}
-        <Logo />
+    <header className="sticky top-0 z-40 bg-white border-b border-neutral-200 transition-all">
+      {/* Normal Main Header */}
+      {!showScrollNav ? (
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+          <Logo />
+          <SearchBar />
+          <UserMenu />
+        </div>
+      ) : (
+        /* Secondary Sticky Navbar on Scroll (Matching Navbar - 2.png) */
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between animate-in fade-in duration-200">
+          {/* Left Navigation Tabs */}
+          <nav className="flex items-center gap-8 text-sm font-semibold text-neutral-800">
+            <button
+              onClick={() => scrollToSection("section-photos", "photos")}
+              className={`py-6 border-b-2 transition-colors ${
+                activeTab === "photos"
+                  ? "border-neutral-900 text-neutral-900"
+                  : "border-transparent text-neutral-600 hover:text-neutral-900"
+              }`}
+            >
+              Photos
+            </button>
+            <button
+              onClick={() => scrollToSection("section-amenities", "amenities")}
+              className={`py-6 border-b-2 transition-colors ${
+                activeTab === "amenities"
+                  ? "border-neutral-900 text-neutral-900"
+                  : "border-transparent text-neutral-600 hover:text-neutral-900"
+              }`}
+            >
+              Amenities
+            </button>
+            <button
+              onClick={() => scrollToSection("section-reviews", "reviews")}
+              className={`py-6 border-b-2 transition-colors ${
+                activeTab === "reviews"
+                  ? "border-neutral-900 text-neutral-900"
+                  : "border-transparent text-neutral-600 hover:text-neutral-900"
+              }`}
+            >
+              Reviews
+            </button>
+            <button
+              onClick={() => scrollToSection("section-location", "location")}
+              className={`py-6 border-b-2 transition-colors ${
+                activeTab === "location"
+                  ? "border-neutral-900 text-neutral-900"
+                  : "border-transparent text-neutral-600 hover:text-neutral-900"
+              }`}
+            >
+              Location
+            </button>
+          </nav>
 
-        {/* Compact Search Bar */}
-        <div
-          onClick={handleSearchClick}
-          className="flex items-center border border-neutral-300 rounded-full py-2 px-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer text-sm font-medium text-neutral-800"
-        >
-          <button className="flex items-center gap-2 pr-3 hover:text-neutral-900">
-            <Image
-              src="/assets/searchbar-house.png"
-              alt="House"
-              width={18}
-              height={18}
-              className="object-contain"
-            />
-            <span>Anywhere</span>
-          </button>
-          <span className="h-4 w-[1px] bg-neutral-300" />
-          <button className="px-3 hover:text-neutral-900">Anytime</button>
-          <span className="h-4 w-[1px] bg-neutral-300" />
-          <button className="pl-3 pr-2 text-neutral-500 hover:text-neutral-900">
-            Add guests
-          </button>
-          <div className="w-8 h-8 rounded-full bg-rose-500 flex items-center justify-center text-white ml-2">
-            <Search className="w-3.5 h-3.5 stroke-[3]" />
+          {/* Right Price & Reserve Button */}
+          <div className="flex items-center gap-6">
+            <div className="text-right">
+              <div className="text-sm font-bold text-neutral-900">
+                ₹28,499 <span className="font-normal text-xs text-neutral-600">for 5 nights</span>
+              </div>
+              <div className="flex items-center justify-end gap-1 text-xs text-neutral-700 font-medium">
+                <Star className="w-3 h-3 fill-neutral-900 text-neutral-900" />
+                <span>4.95 · 19 reviews</span>
+              </div>
+            </div>
+
+            <button
+              onClick={() => showToast("Reservation initiated!")}
+              className="bg-[#E51E54] hover:bg-[#D70466] text-white px-6 py-3 rounded-xl font-semibold text-sm transition-all shadow-sm hover:shadow"
+            >
+              Reserve
+            </button>
           </div>
         </div>
-
-        {/* User Navigation Menu */}
-        <UserMenu />
-      </div>
+      )}
     </header>
   );
 }

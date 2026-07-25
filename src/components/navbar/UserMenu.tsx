@@ -1,103 +1,87 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-import { Menu, User, Globe, Heart, HelpCircle, Sparkles } from "lucide-react";
+import React, { useState } from "react";
+import { Globe, Menu } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function UserMenu() {
   const [isOpen, setIsOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
   const { showToast } = useApp();
 
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
   return (
-    <div className="relative flex items-center gap-2" ref={menuRef}>
+    <div className="relative flex items-center gap-2">
       <button
         onClick={() => showToast("Become a host clicked")}
-        className="hidden md:block px-4 py-2 text-sm font-medium rounded-full hover:bg-neutral-100 transition-colors"
+        className="hidden md:block text-sm font-semibold text-neutral-900 py-3 px-4 rounded-full hover:bg-neutral-100 transition-colors"
       >
         Become a host
       </button>
 
       <button
-        onClick={() => showToast("Language & Currency: English (IN) · ₹ INR")}
-        aria-label="Choose language and currency"
-        className="p-3 rounded-full hover:bg-neutral-100 transition-colors"
+        onClick={() => showToast("Language selector clicked")}
+        className="p-3 rounded-full hover:bg-neutral-100 text-neutral-800 transition-colors"
+        aria-label="Language & region"
       >
-        <Globe className="w-4 h-4 text-neutral-700" />
+        <Globe className="w-4 h-4" />
       </button>
 
+      {/* Circular Menu Button */}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        aria-label="User menu"
-        className="flex items-center gap-3 p-1.5 pl-3 border border-neutral-300 rounded-full hover:shadow-md transition-shadow bg-white"
+        className="p-3 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 transition-colors border border-neutral-200"
+        aria-label="Main menu"
       >
-        <Menu className="w-4 h-4 text-neutral-700" />
-        <div className="w-7 h-7 rounded-full bg-neutral-600 flex items-center justify-center text-white">
-          <User className="w-4 h-4" />
-        </div>
+        <Menu className="w-4 h-4 stroke-[2.5]" />
       </button>
 
+      {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-60 rounded-2xl bg-white border border-neutral-200 shadow-xl py-2 z-50 animate-in fade-in zoom-in-95">
+        <div className="absolute right-0 top-14 w-60 bg-white rounded-2xl shadow-xl border border-neutral-200 py-2 z-50 text-sm font-semibold text-neutral-800 animate-in fade-in duration-150">
           <button
             onClick={() => {
               setIsOpen(false);
-              showToast("Sign up modal opened");
+              showToast("Sign up clicked");
             }}
-            className="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-neutral-100 transition-colors flex items-center justify-between"
+            className="w-full text-left px-4 py-3 hover:bg-neutral-100 transition-colors font-bold"
           >
             Sign up
-            <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
           </button>
           <button
             onClick={() => {
               setIsOpen(false);
-              showToast("Log in modal opened");
+              showToast("Log in clicked");
             }}
-            className="w-full text-left px-4 py-2.5 text-sm hover:bg-neutral-100 transition-colors"
+            className="w-full text-left px-4 py-3 hover:bg-neutral-100 transition-colors"
           >
             Log in
           </button>
-          <hr className="my-2 border-neutral-100" />
+          <div className="h-[1px] bg-neutral-200 my-1" />
           <button
             onClick={() => {
               setIsOpen(false);
-              showToast("Favorites opened");
+              showToast("Gift cards clicked");
             }}
-            className="w-full text-left px-4 py-2.5 text-sm hover:bg-neutral-100 transition-colors flex items-center gap-3 text-neutral-700"
+            className="w-full text-left px-4 py-3 hover:bg-neutral-100 transition-colors font-normal"
           >
-            <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
-            Favorites
+            Gift cards
           </button>
           <button
             onClick={() => {
               setIsOpen(false);
-              showToast("Redirecting to host page...");
+              showToast("Airbnb your home clicked");
             }}
-            className="w-full text-left px-4 py-2.5 text-sm hover:bg-neutral-100 transition-colors flex items-center gap-3 text-neutral-700"
+            className="w-full text-left px-4 py-3 hover:bg-neutral-100 transition-colors font-normal"
           >
-            <Sparkles className="w-4 h-4 text-amber-500" />
-            Become a host
+            Airbnb your home
           </button>
           <button
             onClick={() => {
               setIsOpen(false);
-              showToast("Help Center");
+              showToast("Help Centre clicked");
             }}
-            className="w-full text-left px-4 py-2.5 text-sm hover:bg-neutral-100 transition-colors flex items-center gap-3 text-neutral-700"
+            className="w-full text-left px-4 py-3 hover:bg-neutral-100 transition-colors font-normal"
           >
-            <HelpCircle className="w-4 h-4 text-neutral-500" />
-            Help Center
+            Help Centre
           </button>
         </div>
       )}

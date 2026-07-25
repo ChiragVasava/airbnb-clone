@@ -1,245 +1,123 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { Star, ChevronDown, Plus, Minus } from "lucide-react";
-import { listingData } from "@/lib/mockData";
+import { ChevronDown, Flag } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function StickyReserveCard() {
-  const {
-    checkIn,
-    setCheckIn,
-    checkOut,
-    setCheckOut,
-    guests,
-    setGuests,
-    guestOpen,
-    setGuestOpen,
-    showToast,
-  } = useApp();
-
-  const [hasDiscount, setHasDiscount] = useState(false);
-
-  // Calculate number of nights
-  const start = new Date(checkIn);
-  const end = new Date(checkOut);
-  const diffTime = Math.abs(end.getTime() - start.getTime());
-  const nights = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
-
-  const basePrice = listingData.pricePerNight * (hasDiscount ? 0.9 : 1);
-  const nightsTotal = basePrice * nights;
-  const grandTotal = nightsTotal + listingData.cleaningFee + listingData.serviceFee;
-
-  const totalGuestsCount = guests.adults + guests.children;
-
-  const handleGuestChange = (type: keyof typeof guests, delta: number) => {
-    setGuests((prev) => {
-      const current = prev[type];
-      const next = Math.max(0, current + delta);
-      if (type === "adults" && next === 0) return prev; // min 1 adult
-      if (prev.adults + prev.children + (type === "adults" ? delta : 0) > listingData.specs.guests) {
-        showToast(`Maximum capacity is ${listingData.specs.guests} guests`);
-        return prev;
-      }
-      return { ...prev, [type]: next };
-    });
-  };
+  const { showToast } = useApp();
 
   return (
-    <div className="sticky top-28 rounded-2xl border border-neutral-300 shadow-xl bg-white p-6 transition-all duration-300">
-      {/* Discount Claim Banner */}
-      {!hasDiscount && (
-        <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+    <div className="sticky top-28 flex flex-col gap-6 w-full max-w-[400px] ml-auto">
+      {/* 10% Discount Banner (Matching Screenshot 022919) */}
+      <div className="p-4 border border-neutral-200 rounded-2xl bg-white shadow-sm flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="relative w-7 h-7 shrink-0">
             <Image
-              src="/assets/discount.svg"
-              alt="Discount"
-              width={24}
-              height={24}
+              src="/assets/imgi_9_discount-p4UXoXgq.svg"
+              alt="Discount tag"
+              fill
               className="object-contain"
             />
-            <span className="text-xs font-semibold text-rose-700">
-              Get 10% off your first stay!
-            </span>
           </div>
-          <button
-            onClick={() => {
-              setHasDiscount(true);
-              showToast("10% discount applied!");
-            }}
-            className="text-xs font-bold bg-rose-500 text-white px-3 py-1.5 rounded-lg hover:bg-rose-600 transition-colors"
-          >
-            Claim
-          </button>
-        </div>
-      )}
-
-      {/* Price Header */}
-      <div className="flex items-baseline justify-between mb-4">
-        <div className="flex items-baseline gap-1.5">
-          <span className="text-2xl font-bold text-neutral-900">
-            ₹{Math.round(basePrice).toLocaleString("en-IN")}
-          </span>
-          <span className="text-sm font-normal text-neutral-600">night</span>
-          {hasDiscount && (
-            <span className="text-xs text-neutral-400 line-through ml-1">
-              ₹{listingData.pricePerNight.toLocaleString("en-IN")}
-            </span>
-          )}
+          <div className="text-sm font-medium text-neutral-800">
+            Get 10% off your next stay.{" "}
+            <button
+              onClick={() => showToast("Terms & conditions applied")}
+              className="font-bold underline text-neutral-900 block sm:inline"
+            >
+              Terms apply
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1 text-xs font-semibold text-neutral-900">
-          <Star className="w-3.5 h-3.5 fill-neutral-900 text-neutral-900" />
-          <span>{listingData.rating}</span>
-          <span className="text-neutral-400">·</span>
-          <span className="underline">{listingData.reviewsCount} reviews</span>
-        </div>
+        <button
+          onClick={() => showToast("10% discount claimed!")}
+          className="px-4 py-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold text-sm rounded-xl transition-colors shrink-0"
+        >
+          Claim
+        </button>
       </div>
 
-      {/* Date & Guest Selection Box */}
-      <div className="border border-neutral-400 rounded-xl overflow-hidden mb-4">
-        <div className="grid grid-cols-2 border-b border-neutral-400 divide-x divide-neutral-400">
-          <div className="p-2.5">
-            <label className="text-[10px] font-bold tracking-wider uppercase text-neutral-800 block">
-              CHECK-IN
-            </label>
-            <input
-              type="date"
-              value={checkIn}
-              onChange={(e) => setCheckIn(e.target.value)}
-              className="text-xs font-medium text-neutral-800 bg-transparent w-full focus:outline-none cursor-pointer"
-            />
-          </div>
-          <div className="p-2.5">
-            <label className="text-[10px] font-bold tracking-wider uppercase text-neutral-800 block">
-              CHECKOUT
-            </label>
-            <input
-              type="date"
-              value={checkOut}
-              onChange={(e) => setCheckOut(e.target.value)}
-              className="text-xs font-medium text-neutral-800 bg-transparent w-full focus:outline-none cursor-pointer"
-            />
-          </div>
+      {/* Main Reservation Card */}
+      <div className="p-6 border border-neutral-300 rounded-3xl bg-white shadow-xl flex flex-col gap-5">
+        <div className="flex items-baseline gap-2">
+          <span className="text-2xl font-extrabold text-neutral-900 underline decoration-neutral-400">
+            ₹28,499
+          </span>
+          <span className="text-sm font-normal text-neutral-600">for 5 nights</span>
         </div>
 
-        {/* Guests Dropdown */}
-        <div className="relative">
+        {/* Check-in / Checkout / Guests Inputs Grid */}
+        <div className="border border-neutral-400 rounded-xl overflow-hidden divide-y divide-neutral-400 bg-white">
+          <div className="grid grid-cols-2 divide-x divide-neutral-400">
+            <div className="p-3">
+              <label className="text-[10px] font-extrabold tracking-wider uppercase text-neutral-900 block">
+                CHECK-IN
+              </label>
+              <input
+                type="text"
+                readOnly
+                value="10/18/2026"
+                className="w-full text-sm font-medium text-neutral-800 bg-transparent outline-none cursor-pointer"
+              />
+            </div>
+            <div className="p-3">
+              <label className="text-[10px] font-extrabold tracking-wider uppercase text-neutral-900 block">
+                CHECKOUT
+              </label>
+              <input
+                type="text"
+                readOnly
+                value="10/23/2026"
+                className="w-full text-sm font-medium text-neutral-800 bg-transparent outline-none cursor-pointer"
+              />
+            </div>
+          </div>
+
           <div
-            onClick={() => setGuestOpen(!guestOpen)}
-            className="p-2.5 flex items-center justify-between cursor-pointer hover:bg-neutral-50"
+            onClick={() => showToast("Guest picker opened")}
+            className="p-3 relative cursor-pointer flex items-center justify-between"
           >
             <div>
-              <label className="text-[10px] font-bold tracking-wider uppercase text-neutral-800 block">
+              <label className="text-[10px] font-extrabold tracking-wider uppercase text-neutral-900 block">
                 GUESTS
               </label>
-              <span className="text-xs font-medium text-neutral-800">
-                {totalGuestsCount} {totalGuestsCount === 1 ? "guest" : "guests"}
-                {guests.infants > 0 && `, ${guests.infants} infant`}
+              <span className="text-sm font-medium text-neutral-800">
+                2 guests
               </span>
             </div>
-            <ChevronDown className="w-4 h-4 text-neutral-600" />
+            <ChevronDown className="w-5 h-5 text-neutral-800" />
           </div>
-
-          {guestOpen && (
-            <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-neutral-300 rounded-xl p-4 shadow-xl z-30">
-              {/* Adults */}
-              <div className="flex items-center justify-between py-2 border-b border-neutral-100">
-                <div>
-                  <p className="text-sm font-semibold text-neutral-900">Adults</p>
-                  <p className="text-xs text-neutral-500">Age 13+</p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <button
-                    disabled={guests.adults <= 1}
-                    onClick={() => handleGuestChange("adults", -1)}
-                    className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center disabled:opacity-30"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="text-sm font-medium w-4 text-center">
-                    {guests.adults}
-                  </span>
-                  <button
-                    onClick={() => handleGuestChange("adults", 1)}
-                    className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Children */}
-              <div className="flex items-center justify-between py-2">
-                <div>
-                  <p className="text-sm font-semibold text-neutral-900">Children</p>
-                  <p className="text-xs text-neutral-500">Ages 2–12</p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <button
-                    disabled={guests.children <= 0}
-                    onClick={() => handleGuestChange("children", -1)}
-                    className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center disabled:opacity-30"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="text-sm font-medium w-4 text-center">
-                    {guests.children}
-                  </span>
-                  <button
-                    onClick={() => handleGuestChange("children", 1)}
-                    className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
+
+        {/* Free Cancellation Pill Box */}
+        <div className="p-3 bg-neutral-100/80 rounded-xl text-center text-xs text-neutral-700 font-medium">
+          Free cancellation before <span className="font-bold text-neutral-900">17 October</span>
+        </div>
+
+        {/* Reserve Button */}
+        <button
+          onClick={() => showToast("Reservation initiated!")}
+          className="w-full py-3.5 bg-[#E51E54] hover:bg-[#D70466] text-white font-bold text-base rounded-xl transition-all shadow-md active:scale-[0.99]"
+        >
+          Reserve
+        </button>
+
+        <p className="text-center text-xs text-neutral-500 font-medium">
+          You won&apos;t be charged yet
+        </p>
       </div>
 
-      {/* Reserve Button */}
+      {/* Report Listing Button */}
       <button
-        onClick={() =>
-          showToast(
-            `Reservation request sent for ${nights} nights (₹${grandTotal.toLocaleString(
-              "en-IN"
-            )})`
-          )
-        }
-        className="w-full py-3.5 bg-rose-500 hover:bg-rose-600 text-white font-semibold rounded-xl text-base shadow-md transition-colors"
+        onClick={() => showToast("Report submitted")}
+        className="flex items-center justify-center gap-2 text-xs font-semibold text-neutral-500 hover:text-neutral-900 underline underline-offset-4 transition-colors"
       >
-        Reserve
+        <Flag className="w-4 h-4 fill-neutral-500 text-neutral-500" />
+        <span>Report this listing</span>
       </button>
-
-      <p className="text-center text-xs text-neutral-500 mt-3">
-        You won&apos;t be charged yet
-      </p>
-
-      {/* Price Breakdown */}
-      <div className="mt-4 pt-4 border-t border-neutral-200 flex flex-col gap-3 text-sm text-neutral-700">
-        <div className="flex justify-between">
-          <span className="underline">
-            ₹{Math.round(basePrice).toLocaleString("en-IN")} x {nights} nights
-          </span>
-          <span>₹{nightsTotal.toLocaleString("en-IN")}</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="underline">Cleaning fee</span>
-          <span>₹{listingData.cleaningFee.toLocaleString("en-IN")}</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="underline">Airbnb service fee</span>
-          <span>₹{listingData.serviceFee.toLocaleString("en-IN")}</span>
-        </div>
-        <hr className="my-1 border-neutral-200" />
-        <div className="flex justify-between font-bold text-base text-neutral-900 pt-1">
-          <span>Total before taxes</span>
-          <span>₹{grandTotal.toLocaleString("en-IN")}</span>
-        </div>
-      </div>
     </div>
   );
 }
