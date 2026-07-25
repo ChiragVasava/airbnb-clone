@@ -27,8 +27,8 @@ export default function Home() {
         {/* Top Navigation */}
         <Header />
 
-        {/* Main Page Container — px-20 = 80px, matches navbar CSS inspection */}
-        <main className="w-full px-20 pb-16">
+        {/* Main Page Container */}
+        <main className="max-w-[1280px] mx-auto px-6 lg:px-10 pb-16">
           {/* Title & Share/Save */}
           <TitleSection />
 
