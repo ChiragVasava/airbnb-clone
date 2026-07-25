@@ -1,12 +1,115 @@
 import { ListingData } from "@/types/listing";
 
+export interface RoomCategoryInfo {
+  name: string;
+  amenitiesText: string;
+  coverSrc: string;
+}
+
+export const roomCategories: RoomCategoryInfo[] = [
+  {
+    name: "Living room 1",
+    amenitiesText: "Sofa · Air conditioning · Ceiling fan · TV",
+    coverSrc: "/assets/File02.jpeg",
+  },
+  {
+    name: "Living room 2",
+    amenitiesText: "Ceiling fan · Hot tub",
+    coverSrc: "/assets/File03.jpeg",
+  },
+  {
+    name: "Full kitchen",
+    amenitiesText:
+      "Freezer · Fridge · Blender · Cooker · Cooking basics · Kettle · Microwave · Toaster · Wine glasses · Coffee · Crockery and cutlery",
+    coverSrc: "/assets/File04.jpeg",
+  },
+  {
+    name: "Bedroom",
+    amenitiesText:
+      "Double bed · Air conditioning · Bed linen · Ceiling fan · Clothes storage · Cot · Hangers · Iron · Room-darkening blinds · Cleaning available during stay · Cleaning products · Long-term stays allowed · Private entrance · Wifi",
+    coverSrc: "/assets/File05.jpeg",
+  },
+  {
+    name: "Full bathroom",
+    amenitiesText: "Hairdryer · Hot water · Shampoo · Shower gel",
+    coverSrc: "/assets/File08.jpeg",
+  },
+  {
+    name: "Gym",
+    amenitiesText: "Air conditioning · Gym · Exercise equipment · Ceiling fan",
+    coverSrc: "/assets/File30.jpeg",
+  },
+  {
+    name: "Exterior",
+    amenitiesText: "",
+    coverSrc: "/assets/File31.jpeg",
+  },
+  {
+    name: "Pool",
+    amenitiesText: "Pool",
+    coverSrc: "/assets/File32.jpeg",
+  },
+  {
+    name: "Additional photos",
+    amenitiesText: "",
+    coverSrc: "/assets/File33.jpeg",
+  },
+];
+
+export interface NearbyStay {
+  id: string;
+  title: string;
+  images: string[];
+  price: string;
+  rating: string;
+  isSuperhost?: boolean;
+}
+
+export const nearbyStays: NearbyStay[] = [
+  {
+    id: "stay-1",
+    title: "Beautiful Studio with a view to die for",
+    images: ["/assets/File34.jpeg", "/assets/File35.jpeg", "/assets/File36.jpeg"],
+    price: "₹23,600",
+    rating: "4.91",
+  },
+  {
+    id: "stay-2",
+    title: "NAQAB - 1bhk with private pool",
+    images: ["/assets/File37.jpeg", "/assets/File38.jpeg", "/assets/File39.jpeg"],
+    price: "₹42,218",
+    rating: "4.95",
+  },
+  {
+    id: "stay-3",
+    title: "Greentique Luxury Flat with plunge pool, Calangute",
+    images: ["/assets/File40.jpeg", "/assets/File41.jpeg", "/assets/File42.jpeg"],
+    price: "₹44,506",
+    rating: "4.94",
+  },
+  {
+    id: "stay-4",
+    title: "The Tropical Studio | 5 mins to Beach",
+    images: ["/assets/File43.jpeg", "/assets/File44.jpeg", "/assets/File45.jpeg"],
+    price: "₹22,824",
+    rating: "4.96",
+  },
+  {
+    id: "stay-5",
+    title: "Luxury Casa Bella 1BHK with plunge pool, Calangute",
+    images: ["/assets/File46.jpeg", "/assets/File47.jpeg", "/assets/File48.jpeg"],
+    price: "₹39,942",
+    rating: "4.95",
+  },
+];
+
 export const listingData: ListingData = {
   id: "mirashya-ug10",
   title: "Romantic Jacuzzi 1BHK Candolim | Mirashya UG10",
   subtitle: "Serviced apartment in Candolim, India",
   location: "Candolim, Goa, India",
-  rating: 4.92,
-  reviewsCount: 128,
+  rating: 4.95,
+  reviewsCount: 19,
   isGuestFavorite: true,
   guestFavoriteRank: "One of the most loved homes on Airbnb, according to guests",
   specs: {
@@ -15,8 +118,8 @@ export const listingData: ListingData = {
     beds: 1,
     baths: 1,
   },
-  pricePerNight: 4850,
-  originalPricePerNight: 5390,
+  pricePerNight: 5699,
+  originalPricePerNight: 6299,
   cleaningFee: 850,
   serviceFee: 620,
   photos: [
@@ -176,161 +279,100 @@ export const listingData: ListingData = {
       alt: "Additional photo - Relaxing lounge spot",
       room: "Additional photos",
     },
-    {
-      id: 26,
-      src: "/assets/File50.jpeg",
-      alt: "Living room 2 - Cozy sofa detail",
-      room: "Living room 2",
-    },
-    {
-      id: 27,
-      src: "/assets/File51.jpeg",
-      alt: "Bedroom - High-speed wifi work desk",
-      room: "Bedroom",
-    },
-    {
-      id: 28,
-      src: "/assets/File52.jpeg",
-      alt: "Full bathroom - Glass shower enclosure",
-      room: "Full bathroom",
-    },
-    {
-      id: 29,
-      src: "/assets/File53.jpeg",
-      alt: "Gym - Yoga mats & stretching zone",
-      room: "Gym",
-    },
-    {
-      id: 30,
-      src: "/assets/File54.jpeg",
-      alt: "Exterior - Gated entry & 24/7 security",
-      room: "Exterior",
-    },
-    {
-      id: 31,
-      src: "/assets/File55.jpeg",
-      alt: "Pool - Deck chairs & umbrellas",
-      room: "Pool",
-    },
-    {
-      id: 32,
-      src: "/assets/File56.jpeg",
-      alt: "Additional photo - Tropical garden path",
-      room: "Additional photos",
-    },
-    {
-      id: 33,
-      src: "/assets/File57.jpeg",
-      alt: "Living room 1 - Overall perspective",
-      room: "Living room 1",
-    },
-    {
-      id: 34,
-      src: "/assets/File58.jpeg",
-      alt: "Full kitchen - Cookware & tableware",
-      room: "Full kitchen",
-    },
-    {
-      id: 35,
-      src: "/assets/File59.jpeg",
-      alt: "Bedroom - Cozy throw pillows",
-      room: "Bedroom",
-    },
-    {
-      id: 36,
-      src: "/assets/File60.jpeg",
-      alt: "Full bathroom - Heated water system",
-      room: "Full bathroom",
-    },
-    {
-      id: 37,
-      src: "/assets/File61.jpeg",
-      alt: "Exterior - Neighboring green views",
-      room: "Exterior",
-    },
-    {
-      id: 38,
-      src: "/assets/File62.jpeg",
-      alt: "Pool - Shallow children area",
-      room: "Pool",
-    },
-    {
-      id: 39,
-      src: "/assets/File63.jpeg",
-      alt: "Additional photo - Sunlit patio",
-      room: "Additional photos",
-    },
   ],
   host: {
-    name: "Mirashya",
+    name: "Mirashya Homes",
     avatar: "/assets/host.jpeg",
     isSuperhost: true,
-    yearsHosting: 5,
+    yearsHosting: 2,
     coHosts: [
-      { name: "Rahul", avatar: "/assets/host.jpeg" },
-      { name: "Priya", avatar: "/assets/host.jpeg" },
+      { name: "Sharath", avatar: "/assets/host.jpeg" },
+      { name: "Aman Dev Pahwa", avatar: "/assets/host.jpeg" },
+      { name: "Maria Karen Priyanka", avatar: "/assets/host.jpeg" },
+      { name: "Simran", avatar: "/assets/host.jpeg" },
+      { name: "Pallavi", avatar: "/assets/host.jpeg" },
+      { name: "Sanyukta", avatar: "/assets/host.jpeg" },
     ],
-    bio: "Passionate hospitality host offering premium luxury stays in Candolim, Goa. Dedicated to providing an unforgettable, relaxing experience with prompt service and local recommendations.",
-    rating: 4.95,
-    reviewsCount: 342,
+    bio: "Passionate hospitality host offering premium luxury stays in Candolim, Goa. Born in the 80s. Where I went to school: NICMAR GOA.",
+    rating: 4.68,
+    reviewsCount: 1463,
     responseRate: "100%",
     responseTime: "within an hour",
   },
   amenities: [
-    { iconName: "HotTub", title: "Private Jacuzzi", available: true },
-    { iconName: "Wifi", title: "Fast Wi-Fi – 120 Mbps", available: true },
-    { iconName: "Pool", title: "Shared outdoor pool", available: true },
-    { iconName: "AirConditioning", title: "Air conditioning", available: true },
     { iconName: "Kitchen", title: "Kitchen", available: true },
-    { iconName: "Parking", title: "Free parking on premises", available: true },
-    { iconName: "TV", title: "55\" HDTV with Netflix", available: true },
-    { iconName: "WashingMachine", title: "Washing machine", available: true },
+    { iconName: "Wifi", title: "Wifi", available: true },
     { iconName: "Workspace", title: "Dedicated workspace", available: true },
-    { iconName: "Elevator", title: "Elevator", available: true },
+    { iconName: "Parking", title: "Free parking on premises", available: true },
+    { iconName: "Pool", title: "Pool", available: true },
+    { iconName: "HotTub", title: "Hot tub", available: true },
+    { iconName: "Pets", title: "Pets allowed", available: true },
+    { iconName: "Camera", title: "Exterior security cameras on property", available: true },
+    { iconName: "Alarm", title: "Carbon monoxide alarm", available: false },
+    { iconName: "Alarm", title: "Smoke alarm", available: false },
   ],
   metrics: [
-    { name: "Cleanliness", score: 4.9, icon: "/assets/cleanliness.png" },
-    { name: "Accuracy", score: 4.9, icon: "/assets/accuracy.png" },
-    { name: "Communication", score: 5.0, icon: "/assets/hospitality.png" },
+    { name: "Cleanliness", score: 5.0, icon: "/assets/cleanliness.png" },
+    { name: "Accuracy", score: 5.0, icon: "/assets/accuracy.png" },
+    { name: "Check-in", score: 5.0, icon: "/assets/hospitality.png" },
+    { name: "Communication", score: 5.0, icon: "/assets/comfort.png" },
     { name: "Location", score: 4.8, icon: "/assets/location.png" },
-    { name: "Value", score: 4.9, icon: "/assets/comfort.png" },
+    { name: "Value", score: 4.8, icon: "/assets/condition.png" },
   ],
   reviews: [
     {
       id: "rev-1",
-      author: "Ananya Sharma",
+      author: "Amit",
       avatar: "/assets/host.jpeg",
       rating: 5,
-      date: "October 2025",
-      stayDuration: "Stayed a few nights",
-      comment: "Absolutely stunning stay! The private jacuzzi was heavenly after a day at Candolim beach. Mirashya is a fantastic superhost who made check-in seamless.",
+      date: "2 months ago",
+      stayDuration: "2 months on Airbnb",
+      comment: "Very helpful and responsive team. Safe and peaceful stay. Loved everything about the property.",
     },
     {
       id: "rev-2",
-      author: "Vikram Malhotra",
+      author: "Aheesh",
       avatar: "/assets/host.jpeg",
       rating: 5,
-      date: "September 2025",
-      stayDuration: "Stayed about a week",
-      comment: "Super clean apartment, high-speed Wi-Fi for work, and the pool in the complex was very well maintained. Highly recommend this property!",
+      date: "2 weeks ago",
+      stayDuration: "3 years on Airbnb",
+      comment: "We had a wonderful stay. The apartment was clean, comfortable, and exactly as shown in the photos. The host was very responsive and helpful throughout our stay. We would definitely recommend this place and would love to stay here again.",
     },
     {
       id: "rev-3",
-      author: "Sarah Jenkins",
+      author: "Samiksha",
       avatar: "/assets/host.jpeg",
       rating: 5,
-      date: "August 2025",
-      stayDuration: "Stayed a few nights",
-      comment: "The place looks exactly like the photos, if not better. Great location close to restaurants yet quiet and peaceful at night.",
+      date: "May 2026",
+      stayDuration: "8 months on Airbnb",
+      comment: "the host nitish was really great help",
     },
     {
       id: "rev-4",
-      author: "Rohan & Sneha",
+      author: "Vedant",
       avatar: "/assets/host.jpeg",
       rating: 5,
-      date: "July 2025",
-      stayDuration: "Stayed a weekend",
-      comment: "Perfect anniversary getaway! Spotless cleanliness, beautiful ambiance, and super cozy bed. Will definitely visit again.",
+      date: "May 2026",
+      stayDuration: "4 years on Airbnb",
+      comment: "We had an amazing stay at this property in Goa! The entire home was spotless and exceptionally well-maintained, making us feel comfortable from the moment we arrived. The cleanliness standards were truly impressive, with every corner of the house looking fresh and pristine...",
+    },
+    {
+      id: "rev-5",
+      author: "Vaibhav S",
+      avatar: "/assets/host.jpeg",
+      rating: 5,
+      date: "May 2026",
+      stayDuration: "3 years on Airbnb",
+      comment: "Great experience living out there , can't expect more , will always look for it in the future and will recommend my friends too.",
+    },
+    {
+      id: "rev-6",
+      author: "Mohd",
+      avatar: "/assets/host.jpeg",
+      rating: 5,
+      date: "May 2026",
+      stayDuration: "5 years on Airbnb",
+      comment: "Great place. Exactly as described in the listing.",
     },
   ],
 };
