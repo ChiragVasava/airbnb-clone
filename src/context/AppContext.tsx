@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useCallback } from "react";
+import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
 
 interface GuestCounts {
   adults: number;
@@ -41,6 +41,8 @@ interface AppContextType {
   toggleSaved: () => void;
   toasts: ToastMessage[];
   showToast: (msg: string) => void;
+  amenitiesModalOpen: boolean;
+  setAmenitiesModalOpen: (val: boolean) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -62,13 +64,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
   const [lightboxIndex, setLightboxIndex] = useState<number>(0);
   const [shareModalOpen, setShareModalOpen] = useState<boolean>(false);
-  const [isSaved, setIsSaved] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("saved_listing_mirashya") === "true";
-    }
-    return false;
-  });
+  const [amenitiesModalOpen, setAmenitiesModalOpen] = useState<boolean>(false);
+  const [isSaved, setIsSaved] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+
+  // Sync isSaved with localStorage after mount (avoids SSR hydration mismatch)
+  useEffect(() => {
+    const saved = localStorage.getItem("saved_listing_mirashya") === "true";
+    setTimeout(() => setIsSaved(saved), 0);
+  }, []);
 
   const showToast = useCallback((text: string) => {
     const id = ++toastIdCounter;
@@ -136,6 +140,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         toggleSaved,
         toasts,
         showToast,
+        amenitiesModalOpen,
+        setAmenitiesModalOpen,
       }}
     >
       {children}

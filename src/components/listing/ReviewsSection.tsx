@@ -49,7 +49,7 @@ export default function ReviewsSection() {
         </div>
 
         <h3 className="text-xl font-bold text-neutral-900 mt-2">Guest favourite</h3>
-        <p className="text-sm text-neutral-600 font-medium max-w-md">
+        <p className="text-sm text-neutral-600 max-w-sm">
           This home is a guest favourite based on ratings, reviews and reliability
         </p>
         <button
@@ -211,14 +211,20 @@ export default function ReviewsSection() {
             <span className="text-neutral-600 font-normal">2 weeks ago</span>
           </div>
           <p className="text-sm text-neutral-700 leading-relaxed font-normal">
-            We had a wonderful stay. The apartment was clean, comfortable, and exactly as shown in the photos. The host was very responsive and helpful throughout our stay. We would definitely recommend this place and would love to stay here again.
-          </p>
-          {expandedReview !== "aheesh" && (
+            We had a wonderful stay. The apartment was clean, comfortable, and exactly as shown in the photos. The host was very responsive and helpful throughout our stay. We would definitely recommend this place and would love to stay here again.{expandedReview === "aheesh" && " We are so happy to hear you had a wonderful experience and we look forward to having you back!"}          </p>
+          {expandedReview !== "aheesh" ? (
             <button
               onClick={() => setExpandedReview("aheesh")}
-              className="text-sm font-bold underline text-neutral-900 w-fit hover:text-black mt-1"
+              className="text-sm font-semibold underline text-neutral-900 w-fit hover:text-black mt-1"
             >
               Show more
+            </button>
+          ) : (
+            <button
+              onClick={() => setExpandedReview(null)}
+              className="text-sm font-semibold underline text-neutral-900 w-fit hover:text-black mt-1"
+            >
+              Show less
             </button>
           )}
         </div>

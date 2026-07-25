@@ -18,6 +18,7 @@ import NearbyStays from "@/components/listing/NearbyStays";
 import StickyReserveCard from "@/components/listing/StickyReserveCard";
 import PhotoTourModal from "@/components/modals/PhotoTourModal";
 import ShareModal from "@/components/modals/ShareModal";
+import AmenitiesModal from "@/components/modals/AmenitiesModal";
 
 export default function Home() {
   return (
@@ -62,6 +63,7 @@ export default function Home() {
         {/* Modal Overlays */}
         <PhotoTourModal />
         <ShareModal />
+        <AmenitiesModal />
       </div>
     </AppProvider>
   );
