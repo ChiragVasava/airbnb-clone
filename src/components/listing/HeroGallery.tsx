@@ -7,15 +7,15 @@ import { useApp } from "@/context/AppContext";
 import { listingData } from "@/lib/mockData";
 
 export default function HeroGallery() {
-  const { openPhotoTour, openLightbox } = useApp();
+  const { openPhotoTour } = useApp();
   const heroPhotos = listingData.photos.slice(0, 5);
 
   return (
     <div className="relative rounded-2xl overflow-hidden my-4 group cursor-pointer">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-2 aspect-[4/3] md:aspect-[2/1] max-h-[460px]">
-        {/* Large Main Photo */}
+        {/* Large Main Photo (Living room 1) */}
         <div
-          onClick={() => openLightbox(0)}
+          onClick={() => openPhotoTour(0)}
           className="md:col-span-2 relative h-full overflow-hidden bg-neutral-200"
         >
           <Image
@@ -29,20 +29,23 @@ export default function HeroGallery() {
 
         {/* 4 Stacked Right Photos */}
         <div className="hidden md:grid md:col-span-2 grid-cols-2 gap-2 h-full">
-          {heroPhotos.slice(1, 5).map((photo, index) => (
-            <div
-              key={photo.id}
-              onClick={() => openLightbox(index + 1)}
-              className="relative h-full overflow-hidden bg-neutral-200"
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                className="object-cover transition-transform duration-500 hover:scale-105"
-              />
-            </div>
-          ))}
+          {heroPhotos.slice(1, 5).map((photo, index) => {
+            const photoIndex = index + 1;
+            return (
+              <div
+                key={photo.id}
+                onClick={() => openPhotoTour(photoIndex)}
+                className="relative h-full overflow-hidden bg-neutral-200"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  className="object-cover transition-transform duration-500 hover:scale-105"
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
 
