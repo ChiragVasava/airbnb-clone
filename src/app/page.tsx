@@ -5,7 +5,7 @@ import { AppProvider } from "@/context/AppContext";
 import Header from "@/components/navbar/Header";
 import TitleSection from "@/components/listing/TitleSection";
 import HeroGallery from "@/components/listing/HeroGallery";
-import GuestFavoriteBanner from "@/components/listing/GuestFavoriteBanner";
+
 import HostSection from "@/components/listing/HostSection";
 import WhereYouSleep from "@/components/listing/WhereYouSleep";
 import AmenitiesSection from "@/components/listing/AmenitiesSection";
@@ -34,8 +34,6 @@ export default function Home() {
           {/* 5-Photo Hero Grid */}
           <HeroGallery />
 
-          {/* Guest Favorite Banner */}
-          <GuestFavoriteBanner />
 
           {/* Main 2-Column Content Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-6 relative">
