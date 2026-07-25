@@ -4,6 +4,7 @@ export interface RoomCategoryInfo {
   name: string;
   amenitiesText: string;
   coverSrc: string;
+  photoCount: number;
 }
 
 export const roomCategories: RoomCategoryInfo[] = [
@@ -11,48 +12,57 @@ export const roomCategories: RoomCategoryInfo[] = [
     name: "Living room 1",
     amenitiesText: "Sofa · Air conditioning · Ceiling fan · TV",
     coverSrc: "/assets/File02.jpeg",
+    photoCount: 3,
   },
   {
     name: "Living room 2",
     amenitiesText: "Ceiling fan · Hot tub",
-    coverSrc: "/assets/File03.jpeg",
+    coverSrc: "/assets/File04.jpeg",
+    photoCount: 7,
   },
   {
     name: "Full kitchen",
     amenitiesText:
       "Freezer · Fridge · Blender · Cooker · Cooking basics · Kettle · Microwave · Toaster · Wine glasses · Coffee · Crockery and cutlery",
-    coverSrc: "/assets/File04.jpeg",
+    coverSrc: "/assets/File36.jpeg",
+    photoCount: 2,
   },
   {
     name: "Bedroom",
     amenitiesText:
       "Double bed · Air conditioning · Bed linen · Ceiling fan · Clothes storage · Cot · Hangers · Iron · Room-darkening blinds · Cleaning available during stay · Cleaning products · Long-term stays allowed · Private entrance · Wifi",
     coverSrc: "/assets/File05.jpeg",
+    photoCount: 6,
   },
   {
     name: "Full bathroom",
     amenitiesText: "Hairdryer · Hot water · Shampoo · Shower gel",
-    coverSrc: "/assets/File08.jpeg",
+    coverSrc: "/assets/File06.jpeg",
+    photoCount: 1,
   },
   {
     name: "Gym",
     amenitiesText: "Air conditioning · Gym · Exercise equipment · Ceiling fan",
     coverSrc: "/assets/File30.jpeg",
+    photoCount: 5,
   },
   {
     name: "Exterior",
     amenitiesText: "",
     coverSrc: "/assets/File31.jpeg",
+    photoCount: 6,
   },
   {
     name: "Pool",
     amenitiesText: "Pool",
     coverSrc: "/assets/File32.jpeg",
+    photoCount: 3,
   },
   {
     name: "Additional photos",
     amenitiesText: "",
     coverSrc: "/assets/File33.jpeg",
+    photoCount: 10,
   },
 ];
 
@@ -62,7 +72,6 @@ export interface NearbyStay {
   images: string[];
   price: string;
   rating: string;
-  isSuperhost?: boolean;
 }
 
 export const nearbyStays: NearbyStay[] = [
@@ -123,162 +132,66 @@ export const listingData: ListingData = {
   cleaningFee: 850,
   serviceFee: 620,
   photos: [
-    {
-      id: 0,
-      src: "/assets/File02.jpeg",
-      alt: "Living room 1 - Sofa, Air conditioning, Ceiling fan, TV",
-      room: "Living room 1",
-    },
-    {
-      id: 1,
-      src: "/assets/File03.jpeg",
-      alt: "Living room 1 - Spacious seating & warm lighting",
-      room: "Living room 1",
-    },
-    {
-      id: 2,
-      src: "/assets/File04.jpeg",
-      alt: "Living room 2 - Dining & entertainment view",
-      room: "Living room 2",
-    },
-    {
-      id: 3,
-      src: "/assets/File05.jpeg",
-      alt: "Full kitchen - Modern setup with appliances",
-      room: "Full kitchen",
-    },
-    {
-      id: 4,
-      src: "/assets/File06.jpeg",
-      alt: "Bedroom - King bed with plush linens",
-      room: "Bedroom",
-    },
-    {
-      id: 5,
-      src: "/assets/File08.jpeg",
-      alt: "Full bathroom - Private Jacuzzi bath",
-      room: "Full bathroom",
-    },
-    {
-      id: 6,
-      src: "/assets/File30.jpeg",
-      alt: "Gym - Fitness center with modern equipment",
-      room: "Gym",
-    },
-    {
-      id: 7,
-      src: "/assets/File31.jpeg",
-      alt: "Exterior - Building front view and lush greenery",
-      room: "Exterior",
-    },
-    {
-      id: 8,
-      src: "/assets/File32.jpeg",
-      alt: "Pool - Outdoor swimming pool & sun loungers",
-      room: "Pool",
-    },
-    {
-      id: 9,
-      src: "/assets/File33.jpeg",
-      alt: "Additional photo - Balcony view",
-      room: "Additional photos",
-    },
-    {
-      id: 10,
-      src: "/assets/File34.jpeg",
-      alt: "Living room 1 - Accent seating & decor",
-      room: "Living room 1",
-    },
-    {
-      id: 11,
-      src: "/assets/File35.jpeg",
-      alt: "Living room 2 - Ambient lighting detail",
-      room: "Living room 2",
-    },
-    {
-      id: 12,
-      src: "/assets/File36.jpeg",
-      alt: "Full kitchen - Breakfast counter",
-      room: "Full kitchen",
-    },
-    {
-      id: 13,
-      src: "/assets/File37.jpeg",
-      alt: "Bedroom - Nightstand and lamps",
-      room: "Bedroom",
-    },
-    {
-      id: 14,
-      src: "/assets/File38.jpeg",
-      alt: "Full bathroom - Vanity mirror & shower",
-      room: "Full bathroom",
-    },
-    {
-      id: 15,
-      src: "/assets/File39.jpeg",
-      alt: "Gym - Treadmill & weights area",
-      room: "Gym",
-    },
-    {
-      id: 16,
-      src: "/assets/File40.jpeg",
-      alt: "Exterior - Evening garden ambiance",
-      room: "Exterior",
-    },
-    {
-      id: 17,
-      src: "/assets/File41.jpeg",
-      alt: "Pool - Crystal clear pool water",
-      room: "Pool",
-    },
-    {
-      id: 18,
-      src: "/assets/File42.jpeg",
-      alt: "Additional photo - Entrance hallway",
-      room: "Additional photos",
-    },
-    {
-      id: 19,
-      src: "/assets/File43.jpeg",
-      alt: "Bedroom - Wardrobe & dressing table",
-      room: "Bedroom",
-    },
-    {
-      id: 20,
-      src: "/assets/File44.jpeg",
-      alt: "Full bathroom - Premium toiletries",
-      room: "Full bathroom",
-    },
-    {
-      id: 21,
-      src: "/assets/File45.jpeg",
-      alt: "Living room 1 - Smart TV & sound system",
-      room: "Living room 1",
-    },
-    {
-      id: 22,
-      src: "/assets/File46.jpeg",
-      alt: "Full kitchen - Espresso machine & tea kettle",
-      room: "Full kitchen",
-    },
-    {
-      id: 23,
-      src: "/assets/File47.jpeg",
-      alt: "Exterior - Complex architecture view",
-      room: "Exterior",
-    },
-    {
-      id: 24,
-      src: "/assets/File48.jpeg",
-      alt: "Pool - Night illumination",
-      room: "Pool",
-    },
-    {
-      id: 25,
-      src: "/assets/File49.jpeg",
-      alt: "Additional photo - Relaxing lounge spot",
-      room: "Additional photos",
-    },
+    // Living room 1 (3 images)
+    { id: 0, src: "/assets/File02.jpeg", alt: "Living room 1 - Sofa, Air conditioning, Ceiling fan, TV", room: "Living room 1" },
+    { id: 1, src: "/assets/File03.jpeg", alt: "Living room 1 - Seating area & decor", room: "Living room 1" },
+    { id: 2, src: "/assets/File34.jpeg", alt: "Living room 1 - Entertainment perspective", room: "Living room 1" },
+
+    // Living room 2 (7 images)
+    { id: 3, src: "/assets/File04.jpeg", alt: "Living room 2 - Dining & lounge area", room: "Living room 2" },
+    { id: 4, src: "/assets/File08.jpeg", alt: "Living room 2 - Jacuzzi view", room: "Living room 2" },
+    { id: 5, src: "/assets/File35.jpeg", alt: "Living room 2 - Ambient illumination", room: "Living room 2" },
+    { id: 6, src: "/assets/File45.jpeg", alt: "Living room 2 - Smart TV view", room: "Living room 2" },
+    { id: 7, src: "/assets/File49.jpeg", alt: "Living room 2 - Seating detail", room: "Living room 2" },
+    { id: 8, src: "/assets/File50.jpeg", alt: "Living room 2 - Sofa detail", room: "Living room 2" },
+    { id: 9, src: "/assets/File57.jpeg", alt: "Living room 2 - Overall perspective", room: "Living room 2" },
+
+    // Full kitchen (2 images)
+    { id: 10, src: "/assets/File36.jpeg", alt: "Full kitchen - Countertop & cabinets", room: "Full kitchen" },
+    { id: 11, src: "/assets/File46.jpeg", alt: "Full kitchen - Appliances & tea kettle", room: "Full kitchen" },
+
+    // Bedroom (6 images)
+    { id: 12, src: "/assets/File05.jpeg", alt: "Bedroom - King double bed", room: "Bedroom" },
+    { id: 13, src: "/assets/File37.jpeg", alt: "Bedroom - Nightstand & lamps", room: "Bedroom" },
+    { id: 14, src: "/assets/File43.jpeg", alt: "Bedroom - Wardrobe & mirror", room: "Bedroom" },
+    { id: 15, src: "/assets/File51.jpeg", alt: "Bedroom - High-speed wifi work desk", room: "Bedroom" },
+    { id: 16, src: "/assets/File59.jpeg", alt: "Bedroom - Plush pillows", room: "Bedroom" },
+    { id: 17, src: "/assets/File63.jpeg", alt: "Bedroom - Sunlight window view", room: "Bedroom" },
+
+    // Full bathroom (1 image)
+    { id: 18, src: "/assets/File06.jpeg", alt: "Full bathroom - Private Jacuzzi & shower", room: "Full bathroom" },
+
+    // Gym (5 images)
+    { id: 19, src: "/assets/File30.jpeg", alt: "Gym - Fitness center equipment", room: "Gym" },
+    { id: 20, src: "/assets/File39.jpeg", alt: "Gym - Treadmill & free weights", room: "Gym" },
+    { id: 21, src: "/assets/File53.jpeg", alt: "Gym - Yoga mats area", room: "Gym" },
+    { id: 22, src: "/assets/File66.jpeg", alt: "Gym - Dumbbells rack", room: "Gym" },
+    { id: 23, src: "/assets/File69.jpeg", alt: "Gym - Exercise bikes", room: "Gym" },
+
+    // Exterior (6 images)
+    { id: 24, src: "/assets/File31.jpeg", alt: "Exterior - Building front view", room: "Exterior" },
+    { id: 25, src: "/assets/File40.jpeg", alt: "Exterior - Garden evening light", room: "Exterior" },
+    { id: 26, src: "/assets/File47.jpeg", alt: "Exterior - Complex facade", room: "Exterior" },
+    { id: 27, src: "/assets/File54.jpeg", alt: "Exterior - Gated entrance", room: "Exterior" },
+    { id: 28, src: "/assets/File61.jpeg", alt: "Exterior - Surrounding tropical greenery", room: "Exterior" },
+    { id: 29, src: "/assets/File67.jpeg", alt: "Exterior - Aerial property view", room: "Exterior" },
+
+    // Pool (3 images)
+    { id: 30, src: "/assets/File32.jpeg", alt: "Pool - Swimming pool view", room: "Pool" },
+    { id: 31, src: "/assets/File41.jpeg", alt: "Pool - Crystal clear pool water", room: "Pool" },
+    { id: 32, src: "/assets/File48.jpeg", alt: "Pool - Night illumination", room: "Pool" },
+
+    // Additional photos (10 images)
+    { id: 33, src: "/assets/File33.jpeg", alt: "Additional photos - Balcony lounge", room: "Additional photos" },
+    { id: 34, src: "/assets/File38.jpeg", alt: "Additional photos - Vanity mirror detail", room: "Additional photos" },
+    { id: 35, src: "/assets/File42.jpeg", alt: "Additional photos - Entrance hallway", room: "Additional photos" },
+    { id: 36, src: "/assets/File44.jpeg", alt: "Additional photos - Toiletries shelf", room: "Additional photos" },
+    { id: 37, src: "/assets/File52.jpeg", alt: "Additional photos - Glass shower door", room: "Additional photos" },
+    { id: 38, src: "/assets/File55.jpeg", alt: "Additional photos - Sun loungers deck", room: "Additional photos" },
+    { id: 39, src: "/assets/File56.jpeg", alt: "Additional photos - Garden walkway", room: "Additional photos" },
+    { id: 40, src: "/assets/File58.jpeg", alt: "Additional photos - Kitchenware set", room: "Additional photos" },
+    { id: 41, src: "/assets/File62.jpeg", alt: "Additional photos - Pool side view", room: "Additional photos" },
+    { id: 42, src: "/assets/File68.jpeg", alt: "Additional photos - Patio seating area", room: "Additional photos" },
   ],
   host: {
     name: "Mirashya Homes",

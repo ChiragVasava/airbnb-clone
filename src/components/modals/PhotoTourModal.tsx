@@ -35,7 +35,7 @@ export default function PhotoTourModal() {
           if (element) {
             element.scrollIntoView({ behavior: "smooth", block: "start" });
           }
-        }, 20);
+        }, 30);
       }
     }
   }, [tourOpen, tourIndex]);
@@ -50,32 +50,13 @@ export default function PhotoTourModal() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [tourOpen, closePhotoTour]);
 
-  // Scrollspy effect on window scroll
-  useEffect(() => {
-    if (!tourOpen) return;
-    const handleScroll = () => {
-      for (const cat of categories) {
-        const el = document.querySelector(`[data-section="${cat}"]`);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 100) {
-            setActiveCategory(cat);
-            break;
-          }
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [tourOpen, categories]);
-
   if (!tourOpen) return null;
 
   const scrollToCategory = (catName: string) => {
     setActiveCategory(catName);
     const element = document.querySelector(`[data-section="${catName}"]`);
     if (element) {
-      const yOffset = -100;
+      const yOffset = -140;
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
@@ -120,74 +101,80 @@ export default function PhotoTourModal() {
         </div>
       </div>
 
-      {/* Main Container: Single Scrollbar Layout */}
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-12 py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Vertical Sticky Sidebar */}
-          <div className="hidden lg:block lg:col-span-3 sticky top-24 shrink-0">
-            <p className="text-[11px] font-bold tracking-wider uppercase text-neutral-400 mb-4 pl-3">
-              Rooms &amp; spaces
-            </p>
-            <nav className="flex flex-col gap-2">
-              {categories.map((cat) => {
-                const isActive = activeCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => scrollToCategory(cat)}
-                    className={`text-left pl-3 py-1.5 text-sm transition-all ${
-                      isActive
-                        ? "border-l-2 border-neutral-900 font-semibold text-neutral-900"
-                        : "text-neutral-600 hover:text-neutral-900 border-l-2 border-transparent"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
+      {/* Top Horizontal Category Thumbnail Cards Row */}
+      <div className="bg-white border-b border-neutral-200 px-6 py-4 overflow-x-auto no-scrollbar flex items-center gap-4 sticky top-[73px] z-40">
+        {roomCategories.map((cat) => (
+          <button
+            key={cat.name}
+            onClick={() => scrollToCategory(cat.name)}
+            className={`flex flex-col items-center shrink-0 p-1.5 rounded-xl border-2 transition-all ${
+              activeCategory === cat.name
+                ? "border-neutral-900 shadow-sm"
+                : "border-transparent opacity-75 hover:opacity-100"
+            }`}
+          >
+            <div className="relative w-20 h-16 rounded-lg overflow-hidden bg-neutral-100 mb-1.5">
+              <Image
+                src={cat.coverSrc}
+                alt={cat.name}
+                fill
+                className="object-cover"
+              />
+            </div>
+            <span className="text-xs font-semibold text-neutral-800 whitespace-nowrap">
+              {cat.name}
+            </span>
+          </button>
+        ))}
+      </div>
 
-          {/* Right Categorized Photo Stream */}
-          <div className="lg:col-span-9 flex flex-col gap-16 pb-24">
-            {categories.map((cat) => {
-              const photosInRoom = groupedPhotos[cat] || [];
-              if (photosInRoom.length === 0) return null;
+      {/* Main Single Scrollbar Photo List */}
+      <div className="max-w-[1280px] mx-auto p-6 md:p-10 flex flex-col gap-16 pb-24">
+        {roomCategories.map((cat) => {
+          const photosInRoom = groupedPhotos[cat.name] || [];
+          if (photosInRoom.length === 0) return null;
 
-              return (
-                <div
-                  key={cat}
-                  data-section={cat}
-                  className="flex flex-col gap-4 border-b border-neutral-200 pb-12 last:border-0 last:pb-0"
-                >
-                  <h3 className="text-2xl font-bold text-neutral-900">{cat}</h3>
+          return (
+            <div
+              key={cat.name}
+              data-section={cat.name}
+              className="grid grid-cols-1 md:grid-cols-12 gap-8 border-b border-neutral-200 pb-12 last:border-0"
+            >
+              {/* Left Column: Room Name & Amenities */}
+              <div className="md:col-span-4 flex flex-col gap-2">
+                <h3 className="text-2xl font-bold text-neutral-900">{cat.name}</h3>
+                {cat.amenitiesText && (
+                  <p className="text-sm text-neutral-600 leading-relaxed">
+                    {cat.amenitiesText}
+                  </p>
+                )}
+              </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {photosInRoom.map((photo) => {
-                      const globalIdx = listingData.photos.findIndex(
-                        (p) => p.id === photo.id
-                      );
-                      return (
-                        <div
-                          key={photo.id}
-                          onClick={() => openLightbox(globalIdx)}
-                          className="relative rounded-2xl overflow-hidden bg-neutral-100 aspect-[4/3] cursor-pointer group shadow-sm hover:shadow-md transition-all duration-300"
-                        >
-                          <Image
-                            src={photo.src}
-                            alt={photo.alt}
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+              {/* Right Column: Photos Grid */}
+              <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {photosInRoom.map((photo) => {
+                  const globalIdx = listingData.photos.findIndex(
+                    (p) => p.id === photo.id
+                  );
+                  return (
+                    <div
+                      key={photo.id}
+                      onClick={() => openLightbox(globalIdx)}
+                      className="relative rounded-2xl overflow-hidden bg-neutral-100 aspect-[4/3] cursor-pointer group shadow-sm hover:shadow-md transition-all duration-300"
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       <LightboxModal />
