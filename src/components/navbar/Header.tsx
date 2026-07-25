@@ -58,16 +58,16 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-neutral-200 transition-all">
-      {/* Normal Main Header */}
+      {/* Normal Main Header — px-20 = 80px matches CSS inspection, h-[89px] matches 88.8px */}
       {!showScrollNav ? (
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+        <div className="w-full px-20 h-[89px] flex items-center justify-between gap-4">
           <Logo />
           <SearchBar />
           <UserMenu />
         </div>
       ) : (
         /* Secondary Sticky Navbar on Scroll (Matching Navbar - 2.png) */
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between animate-in fade-in duration-200">
+        <div className="w-full px-20 h-[89px] flex items-center justify-between animate-in fade-in duration-200">
           {/* Left Navigation Tabs */}
           <nav className="flex items-center gap-8 text-sm font-semibold text-neutral-800">
             <button
