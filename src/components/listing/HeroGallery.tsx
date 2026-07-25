@@ -66,7 +66,7 @@ export default function HeroGallery() {
             />
           </div>
 
-          {/* Bottom Right (Exterior - File31.jpeg) */}
+          {/* Bottom Right (Exterior - File31.jpeg) with Show all photos button inside! */}
           <div
             onClick={() => openPhotoTour(24)}
             className="relative h-full overflow-hidden bg-neutral-200"
@@ -77,21 +77,21 @@ export default function HeroGallery() {
               fill
               className="object-cover transition-transform duration-500 hover:scale-105"
             />
+
+            {/* Show All Photos Button (Inside Bottom Right Image matching screenshot 5) */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                openPhotoTour(0);
+              }}
+              className="absolute bottom-4 right-4 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-lg text-xs font-semibold text-neutral-900 border border-neutral-300 shadow-md hover:bg-white transition-colors z-10"
+            >
+              <Grid className="w-3.5 h-3.5" />
+              <span>Show all photos</span>
+            </button>
           </div>
         </div>
       </div>
-
-      {/* Show All Photos Button */}
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          openPhotoTour(0);
-        }}
-        className="absolute bottom-5 right-5 flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-lg text-sm font-semibold text-neutral-900 border border-neutral-300 shadow-md hover:bg-white transition-colors"
-      >
-        <Grid className="w-4 h-4" />
-        <span>Show all photos</span>
-      </button>
     </div>
   );
 }

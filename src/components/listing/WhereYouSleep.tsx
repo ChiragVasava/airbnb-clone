@@ -6,13 +6,14 @@ import Image from "next/image";
 export default function WhereYouSleep() {
   return (
     <div className="py-8 border-b border-neutral-200">
-      <h3 className="text-xl font-semibold text-neutral-900 mb-6">
+      <h3 className="text-xl font-bold text-neutral-900 mb-6">
         Where you&apos;ll sleep
       </h3>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
-        <div className="p-4 border border-neutral-300 rounded-2xl flex flex-col gap-3 hover:shadow-sm transition-shadow">
-          <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-neutral-100">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
+        {/* Bedroom Card */}
+        <div className="flex flex-col gap-3">
+          <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-100 shadow-sm">
             <Image
               src="/assets/File05.jpeg"
               alt="Bedroom"
@@ -21,13 +22,14 @@ export default function WhereYouSleep() {
             />
           </div>
           <div>
-            <h4 className="text-base font-semibold text-neutral-900">Bedroom</h4>
-            <p className="text-sm text-neutral-500">1 double bed</p>
+            <h4 className="text-base font-bold text-neutral-900">Bedroom</h4>
+            <p className="text-sm text-neutral-600 font-normal mt-0.5">1 double bed</p>
           </div>
         </div>
 
-        <div className="p-4 border border-neutral-300 rounded-2xl flex flex-col gap-3 hover:shadow-sm transition-shadow">
-          <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-neutral-100">
+        {/* Living room Card */}
+        <div className="flex flex-col gap-3">
+          <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-100 shadow-sm">
             <Image
               src="/assets/File02.jpeg"
               alt="Living room"
@@ -36,8 +38,8 @@ export default function WhereYouSleep() {
             />
           </div>
           <div>
-            <h4 className="text-base font-semibold text-neutral-900">Living room</h4>
-            <p className="text-sm text-neutral-500">1 sofa</p>
+            <h4 className="text-base font-bold text-neutral-900">Living room</h4>
+            <p className="text-sm text-neutral-600 font-normal mt-0.5">1 sofa</p>
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Flame, Fan, LogIn, ChevronRight, Star } from "lucide-react";
+import { Flame, Fan, LogIn, ChevronRight } from "lucide-react";
 import { listingData } from "@/lib/mockData";
 import { useApp } from "@/context/AppContext";
 
@@ -20,57 +20,6 @@ export default function HostSection() {
         <p className="text-sm font-medium text-neutral-600 mt-1">
           {listingData.specs.guests} guests · {listingData.specs.bedrooms} bedroom · {listingData.specs.beds} bed · {listingData.specs.baths} bathroom
         </p>
-      </div>
-
-      {/* Guest Favorite Banner Badge Card (Matching Screenshot 022919) */}
-      <div className="p-5 border border-neutral-300 rounded-2xl bg-white shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* Left Laurel Wreath & Label */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1">
-            <div className="relative w-6 h-8">
-              <Image
-                src="/assets/imgi_10_laurel-left-tTZ2KVHg.png"
-                alt="Laurel left"
-                fill
-                className="object-contain"
-              />
-            </div>
-            <span className="text-lg font-bold text-neutral-900 leading-tight">
-              Guest<br />favourite
-            </span>
-            <div className="relative w-6 h-8">
-              <Image
-                src="/assets/imgi_11_laurel-right-DyXflTCi.png"
-                alt="Laurel right"
-                fill
-                className="object-contain"
-              />
-            </div>
-          </div>
-
-          <p className="text-sm text-neutral-600 max-w-[240px] font-medium leading-snug hidden sm:block">
-            One of the most loved homes on Airbnb, according to guests
-          </p>
-        </div>
-
-        {/* Right Ratings Stats */}
-        <div className="flex items-center gap-6 sm:border-l sm:border-neutral-200 sm:pl-6">
-          <div className="text-center">
-            <span className="text-lg font-bold text-neutral-900 block">4.95</span>
-            <div className="flex items-center gap-0.5 justify-center">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3 h-3 fill-neutral-900 text-neutral-900" />
-              ))}
-            </div>
-          </div>
-
-          <div className="h-8 w-[1px] bg-neutral-200" />
-
-          <div className="text-center">
-            <span className="text-lg font-bold text-neutral-900 block">19</span>
-            <span className="text-xs text-neutral-500 font-semibold underline">Reviews</span>
-          </div>
-        </div>
       </div>
 
       {/* Host Row */}
