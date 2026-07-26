@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useApp } from "@/context/AppContext";
 
 export default function UserMenu() {
-  const { showToast, setShareModalOpen } = useApp();
+  const { showToast } = useApp();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -25,7 +25,7 @@ export default function UserMenu() {
       scale: 1,
       y: 0,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         stiffness: 380,
         damping: 26,
         mass: 0.8,
@@ -39,7 +39,7 @@ export default function UserMenu() {
       y: -4,
       transition: {
         duration: 0.15,
-        ease: "easeInOut"
+        ease: "easeInOut" as const
       }
     }
   };
@@ -50,7 +50,7 @@ export default function UserMenu() {
       opacity: 1, 
       x: 0, 
       y: 0,
-      transition: { type: "spring", stiffness: 350, damping: 24 }
+      transition: { type: "spring" as const, stiffness: 350, damping: 24 }
     }
   };
 
