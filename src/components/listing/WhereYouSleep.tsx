@@ -31,7 +31,7 @@ export default function WhereYouSleep() {
         <div className="flex flex-col gap-3">
           <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-100 shadow-sm">
             <Image
-              src="/assets/File02.jpeg"
+              src="/assets/File08.jpeg"
               alt="Living room"
               fill
               className="object-cover"

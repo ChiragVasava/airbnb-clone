@@ -48,7 +48,7 @@ export default function HeroGallery() {
             className="relative h-full overflow-hidden cursor-pointer rounded-tr-2xl group"
           >
             <Image
-              src="/assets/File06.jpeg"
+              src="/assets/File04.jpeg"
               alt="Jacuzzi bathroom"
               fill
               sizes="25vw"
@@ -76,7 +76,7 @@ export default function HeroGallery() {
             className="relative h-full overflow-hidden cursor-pointer rounded-br-2xl group"
           >
             <Image
-              src="/assets/File31.jpeg"
+              src="/assets/File06.jpeg"
               alt="Building exterior"
               fill
               sizes="25vw"

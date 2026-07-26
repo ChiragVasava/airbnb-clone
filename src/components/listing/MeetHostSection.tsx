@@ -13,8 +13,8 @@ export default function MeetHostSection() {
     { name: "Aman Dev Pahwa", avatar: "/assets/imgi_27_default.jpg" },
     { name: "Maria Karen Priyanka", avatar: "/assets/imgi_28_co3-gtb2OWzN.jpg" },
     { name: "Simran", avatar: "/assets/imgi_29_default.jpg" },
-    { name: "Pallavi", avatar: "/assets/imgi_23_rev2-BvcI4fYl.jpg" },
-    { name: "Sanyukta", avatar: "/assets/imgi_25_default.jpg" },
+    { name: "Pallavi", avatar: "/assets/File22.jpeg" },
+    { name: "Sanyukta", avatar: "/assets/File23.jpeg" },
     { name: "Shruti", avatar: "", initial: "S", bg: "bg-pink-100 text-pink-900" },
     { name: "Amisha", avatar: "", initial: "A", bg: "bg-blue-100 text-blue-900" },
   ];

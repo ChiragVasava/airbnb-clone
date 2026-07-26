@@ -67,7 +67,7 @@ export default function NearbyStays() {
       title: "Kanso by Earthen Window | Jacuzzi | Terrace | Pool",
       price: "₹45,648",
       rating: "5.0",
-      image: "/assets/imgi_8_a9831aeb-f441-44f5-a38f-4cf54e3f0fcf-vZ6fKh2f.jpg",
+      image: "/assets/File35.jpeg",
     },
     {
       id: "p2-4",

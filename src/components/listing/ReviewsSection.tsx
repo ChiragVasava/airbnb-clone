@@ -194,7 +194,7 @@ export default function ReviewsSection() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
             <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-neutral-200">
-              <Image src="/assets/imgi_23_rev2-BvcI4fYl.jpg" alt="Aheesh" fill className="object-cover" />
+              <Image src="/assets/File22.jpeg" alt="Aheesh" fill className="object-cover" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-neutral-900">Aheesh</h4>
@@ -233,7 +233,7 @@ export default function ReviewsSection() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
             <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-neutral-200">
-              <Image src="/assets/imgi_24_default.jpg" alt="Samiksha" fill className="object-cover" />
+              <Image src="/assets/File23.jpeg" alt="Samiksha" fill className="object-cover" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-neutral-900">Samiksha</h4>
@@ -304,7 +304,7 @@ export default function ReviewsSection() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
             <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-neutral-200">
-              <Image src="/assets/imgi_25_default.jpg" alt="Vaibhav S" fill className="object-cover" />
+              <Image src="/assets/File24.jpeg" alt="Vaibhav S" fill className="object-cover" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-neutral-900">Vaibhav S</h4>
@@ -329,7 +329,7 @@ export default function ReviewsSection() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
             <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-neutral-200">
-              <Image src="/assets/imgi_27_default.jpg" alt="Mohd" fill className="object-cover" />
+              <Image src="/assets/file25.jpeg" alt="Mohd" fill className="object-cover" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-neutral-900">Mohd</h4>
