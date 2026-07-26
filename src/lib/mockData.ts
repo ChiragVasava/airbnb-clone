@@ -281,7 +281,7 @@ export const listingData: ListingData = {
     {
       id: "rev-6",
       author: "Mohd",
-      avatar: "/assets/host.jpeg",
+      avatar: "/assets/file25.jpeg",
       rating: 5,
       date: "May 2026",
       stayDuration: "5 years on Airbnb",
