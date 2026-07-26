@@ -1,42 +1,215 @@
-# Airbnb Listing Page Clone — Take-Home Submission Package
+# Airbnb Listing Page Clone - Submission Package
 
-**Developer**: Chirag Vasava  
-**Live Deployed Application**: [https://airbnb-clone-seven-beta-20.vercel.app/](https://airbnb-clone-seven-beta-20.vercel.app/)  
-**GitHub Repository**: [https://github.com/ChiragVasava/airbnb-clone](https://github.com/ChiragVasava/airbnb-clone)
+**Developer:** Chirag Vasava
+
+**Assignment:** Pixel-Perfect Airbnb Listing Page Clone
+
+**Live Application:** https://airbnb-clone-seven-beta-20.vercel.app/
+
+**GitHub Repository:** https://github.com/ChiragVasava/airbnb-clone
 
 ---
 
-## Deliverables Index
+# Project Overview
 
-```
+This project is a high-fidelity frontend implementation of an Airbnb listing page.
+
+The application recreates the visual design and user interactions of the reference listing using modern frontend technologies.
+
+The focus of this project is frontend engineering, including reusable React components, responsive layouts, interactive UI elements, accessibility, and clean project organization.
+
+No production backend has been implemented. Static data is currently provided through `mockData.ts`, allowing the frontend to be developed independently from backend services.
+
+---
+
+# Technology Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Next.js 15 (App Router) | Application framework |
+| React 19 | Component-based UI |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Styling and responsive layouts |
+| React Context | Shared UI state management |
+| Vercel | Deployment platform |
+
+---
+
+# Implemented Features
+
+The project currently includes:
+
+- Responsive Airbnb-style listing page
+- Sticky navigation header
+- Hero image gallery
+- Property information sections
+- Interactive reservation card
+- Guest selection
+- Date selection
+- Wishlist functionality
+- Amenities modal
+- Photo tour modal
+- Lightbox image viewer
+- Share modal
+- Responsive desktop layout
+- Keyboard navigation support
+- Production deployment on Vercel
+
+---
+
+# Project Structure
+
+```text
 submission/
-├── Architecture/
-│   ├── Architecture_Diagram.mmd    # Mermaid source for Codebase-Grounded Production Architecture
-│   └── ARCHITECTURE_SPEC.md        # Technical specification document covering scaling strategies
-├── ARCHITECTURE_MASTER_PROMPT.md   # Master generator prompt grounded in Chirag's codebase
-├── ALL_PROMPTS_MASTER.md           # Chronological AI prompts & execution log
-├── AI_WORKFLOW_SPECS.md            # Agent governance & code quality specs
-└── README.md                       # Submission package index
+│
+├── README.md
+├── FRONTEND_AI_WORKFLOW.md
+├── FRONTEND_MASTER_PROMPT.md
+├── ARCHITECTURE_DECISIONS.md
+├── ARCHITECTURE_MASTER_PROMPT.md
+├── ARCHITECTURE_SPEC.md
+└── Architecture_Diagram.mmd
 ```
 
 ---
 
-## 1. Implemented Client Codebase Matrix (`src/`)
+# Document Guide
 
-- **Root Layout & Page (`src/app/`)**: `layout.tsx`, `page.tsx`, `not-found.tsx` (custom 404 page for clean static generation).
-- **Navigation (`src/components/navbar/`)**: `Navbar.tsx`, `Logo.tsx`, `SearchBar.tsx`, `UserMenu.tsx` (official SVG vectors, search pill `Anywhere | Any week | Add guests`, and dropdown state).
-- **Listing Content Sections (`src/components/listing/`)**: `TitleSection.tsx`, `HeroGallery.tsx` (5-photo lead grid), `HostSection.tsx` (superhost bio & custom A/C and Key SVGs), `DescriptionSection.tsx`, `SleepingSection.tsx` (room cover cards), `AmenitiesSection.tsx`, `ReviewsSection.tsx` (4.94 rating & category breakdown), `CalendarSection.tsx`, `MapSection.tsx`, `ThingsToKnowSection.tsx`, `BookingCard.tsx` (sticky checkout widget).
-- **Interactive Modals (`src/components/modals/`)**: `PhotoTourModal.tsx` (8 room categories displaying 23 high-res photos), `LightboxModal.tsx` (single-photo viewer with `ArrowLeft`/`ArrowRight`/`Escape` keyboard shortcuts and index counter `1 / 23`), `AmenitiesModal.tsx` (all 50 amenities categorized into 12 groups with matched SVG icons and strikethrough styling for unavailable safety items), `AuthModal.tsx`, `HelpModal.tsx`, `SavedModal.tsx`, `ShareModal.tsx`.
-- **Client State (`src/context/AppContext.tsx`)**: Centralized React Context governing modal states, user authentication object, wishlists, and toast notifications.
-- **Data Dataset (`src/lib/mockData.ts`)**: Structured mock dataset representing the production API schema.
+## 1. FRONTEND_AI_WORKFLOW.md
+
+Explains the frontend development process.
+
+Contents include:
+
+- Project planning
+- Component generation
+- UI refinement
+- Accessibility improvements
+- Testing
+- Production build verification
+
+Purpose:
+
+Explain how AI was used during frontend development.
 
 ---
 
-## 2. Production Architecture & Scaling Summary
+## 2. FRONTEND_MASTER_PROMPT.md
 
-The production architecture specification in [`submission/Architecture/ARCHITECTURE_SPEC.md`](file:///c:/Users/Chirag%20Vasava/Downloads/Personal%20Projects/Airbnb/submission/Architecture/ARCHITECTURE_SPEC.md) details how this implemented frontend connects to a venture-scale backend:
+Contains the primary prompts used during frontend development.
 
-- **Frontend**: Next.js 15 ISR on Vercel Edge / Cloudflare CDN (<20ms TTFB).
-- **Backend Microservices**: Domain-driven Kubernetes EKS pods (Listings, Amenities, Reservation, Payments, Reviews, Search) auto-scaled via HPA and Apache Kafka event bus.
-- **Data & Storage**: Sharded PostgreSQL + Redis Cluster (hot cache & Redlock distributed locking for race-condition-free reservations) + AWS S3 Image CDN.
-- **Search Engine**: Elasticsearch cluster with Geo-spatial bounding box indexing fed by Debezium CDC on Postgres WAL.
+Purpose:
+
+Show how AI was guided to generate and improve the user interface while keeping the implementation grounded in the actual project.
+
+---
+
+## 3. ARCHITECTURE_DECISIONS.md
+
+Explains the reasoning behind important technical decisions.
+
+Topics include:
+
+- Why Next.js
+- Why TypeScript
+- Why Tailwind CSS
+- Why React Context
+- Why mockData.ts
+- Future production evolution
+
+Purpose:
+
+Document the reasoning behind the implemented architecture and describe how it could evolve in a production environment.
+
+---
+
+## 4. ARCHITECTURE_MASTER_PROMPT.md
+
+Contains the master prompt used to generate the production architecture documentation.
+
+Purpose:
+
+Demonstrate how AI was instructed to analyze the existing frontend and generate a realistic production architecture without overstating implemented features.
+
+---
+
+## 5. ARCHITECTURE_SPEC.md
+
+Provides the detailed production architecture specification.
+
+Topics include:
+
+- Frontend scaling
+- Backend scaling
+- Storage strategy
+- Search architecture
+- Deployment strategy
+
+Purpose:
+
+Illustrate how the current frontend implementation could evolve into a production-scale vacation rental platform.
+
+---
+
+## 6. Architecture_Diagram.mmd
+
+Contains the Mermaid architecture diagram.
+
+Purpose:
+
+Provide a visual representation of the implemented frontend architecture and the proposed production evolution.
+
+---
+
+# Implemented vs Future Architecture
+
+This submission clearly separates:
+
+## Implemented
+
+The repository currently contains:
+
+- Next.js frontend
+- React components
+- Tailwind CSS
+- React Context
+- Local mock data
+- Client-side interactions
+- Vercel deployment
+
+## Future Production Evolution
+
+The architecture documentation also describes how this application could scale using technologies such as:
+
+- REST API / GraphQL
+- PostgreSQL
+- Redis
+- Elasticsearch
+- Object Storage
+- Event Processing
+- Kubernetes
+
+These technologies are **not implemented** in this repository and are presented only as future architectural possibilities.
+
+---
+
+# Submission Philosophy
+
+The goal of this submission is to demonstrate:
+
+- Clean frontend architecture
+- Modular React development
+- Type-safe implementation
+- Practical use of AI during development
+- Clear documentation
+- Honest distinction between implemented features and future production ideas
+
+Every document has a single responsibility, making the submission easier to review, easier to understand, and easier to explain during technical discussions.
+
+---
+
+# Thank You
+
+Thank you for taking the time to review this submission.
+
+I hope the project and documentation provide a clear overview of both the implemented frontend and the architectural thinking behind its future evolution.

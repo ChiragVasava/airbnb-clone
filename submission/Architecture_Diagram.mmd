@@ -1,0 +1,167 @@
+flowchart TB
+
+%% ==========================================================
+%% CLIENT APPLICATION (IMPLEMENTED)
+%% ==========================================================
+
+subgraph APP["Airbnb Listing Page Clone (Implemented Frontend)"]
+
+USER["👤 User"]
+
+BROWSER["🌐 Web Browser"]
+
+NEXT["Next.js 15 App Router"]
+
+%% ----------------------------
+%% Application Entry
+%% ----------------------------
+
+PAGE["src/app/page.tsx
+Main Page Composition"]
+
+%% ----------------------------
+%% UI Components
+%% ----------------------------
+
+subgraph UI["UI Components"]
+
+HEADER["Header & Navigation
+(src/components/navbar)"]
+
+HERO["HeroGallery
+(src/components/listing)"]
+
+CONTENT["Listing Sections
+• Title
+• Host
+• Where You Sleep
+• Amenities
+• Calendar
+• Reviews
+• Map
+• Meet Host
+• Things to Know
+• Nearby Stays"]
+
+RESERVE["StickyReserveCard
+Price • Dates • Guests"]
+
+end
+
+%% ----------------------------
+%% Modal Components
+%% ----------------------------
+
+subgraph MODALS["Modal Components"]
+
+TOUR["PhotoTourModal"]
+
+LIGHTBOX["LightboxModal"]
+
+AMENITIES["AmenitiesModal"]
+
+SHARE["ShareModal"]
+
+TOAST["Toast Notifications"]
+
+end
+
+%% ----------------------------
+%% State
+%% ----------------------------
+
+CONTEXT["AppContext
+
+Shared State
+
+• Tour
+• Lightbox
+• Amenities
+• Guests
+• Wishlist
+• Toasts"]
+
+%% ----------------------------
+%% Data
+%% ----------------------------
+
+MOCK["mockData.ts
+
+Listing
+Photos
+Amenities
+Reviews"]
+
+ASSETS["Static Assets
+
+Images
+Icons
+SVGs"]
+
+%% ----------------------------
+%% Deployment
+%% ----------------------------
+
+VERCEL["Vercel Deployment"]
+
+end
+
+%% ==========================================================
+%% FLOW
+%% ==========================================================
+
+USER --> BROWSER
+
+BROWSER --> NEXT
+
+NEXT --> PAGE
+
+PAGE --> HEADER
+
+PAGE --> HERO
+
+PAGE --> CONTENT
+
+PAGE --> RESERVE
+
+HEADER <--> CONTEXT
+
+CONTENT <--> CONTEXT
+
+RESERVE <--> CONTEXT
+
+%% Data
+MOCK --> HERO
+
+MOCK --> CONTENT
+
+MOCK --> RESERVE
+
+ASSETS --> HERO
+
+ASSETS --> CONTENT
+
+%% User Interactions
+HERO -. Click Photo .-> TOUR
+
+TOUR -. Select Image .-> LIGHTBOX
+
+CONTENT -. View All Amenities .-> AMENITIES
+
+HEADER -. Share Listing .-> SHARE
+
+RESERVE -. Save Listing .-> TOAST
+
+%% State Management
+TOUR <--> CONTEXT
+
+LIGHTBOX <--> CONTEXT
+
+AMENITIES <--> CONTEXT
+
+SHARE <--> CONTEXT
+
+TOAST <--> CONTEXT
+
+%% Deployment
+NEXT --> VERCEL
