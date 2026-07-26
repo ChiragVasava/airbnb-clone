@@ -40,7 +40,10 @@ export default function SearchBar() {
       </div>
 
       <div className="p-2 bg-[#FF385C] rounded-full text-white shrink-0 ml-1">
-        <Search className="w-3.5 h-3.5 stroke-[3]" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" className="w-3.5 h-3.5">
+          <circle cx="14" cy="14" r="9" />
+          <path d="M21 21l7 7" />
+        </svg>
       </div>
     </div>
   );
