@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import { Search } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function SearchBar() {

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Globe, Menu } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function UserMenu() {

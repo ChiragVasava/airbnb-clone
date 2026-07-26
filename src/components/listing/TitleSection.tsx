@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Share, Heart } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { motion } from "framer-motion";
 
