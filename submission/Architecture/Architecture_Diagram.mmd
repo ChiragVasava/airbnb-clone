@@ -1,0 +1,109 @@
+graph TD
+    %% LAYER 1: CLIENT & EDGE LAYER
+    subgraph L1["1. CLIENT & EDGE CDN LAYER"]
+        U_WEB["Web Clients / Mobile Web<br/>(Next.js 15 App Router)"]
+        U_APP["Native Mobile Apps<br/>(iOS / Android)"]
+        CDN["Global Edge CDN Network<br/>(Vercel Edge / Cloudflare)<br/>Edge HTML Caching, Static Assets"]
+        IMG_CDN["Image CDN / WebP Pipeline<br/>(Cloudflare Images / Imgix)<br/>Dynamic Resizing & WebP/AVIF SrcSet"]
+        WAF_EDGE["Edge WAF & DDoS Shield<br/>(Cloudflare Magic Transit / Rate Limits)"]
+    end
+
+    %% LAYER 2: API GATEWAY & BFF LAYER
+    subgraph L2["2. API GATEWAY & BFF LAYER"]
+        GW["API Gateway / Envoy Ingress<br/>(TLS Termination, AuthN/Z, Global Rate Limiting)"]
+        BFF_WEB["Web BFF (GraphQL Federation Engine)<br/>Unified Schema Aggregation"]
+        BFF_MOBILE["Mobile BFF (gRPC-Web / REST Gateway)<br/>Payload Trimming for Low Bandwidth"]
+    end
+
+    %% LAYER 3: CORE DOMAIN MICROSERVICES
+    subgraph L3["3. CORE DOMAIN MICROSERVICES LAYER"]
+        MS_LISTING["Listings Service<br/>(CRUD, Room Categories, Amenity Matrix)"]
+        MS_SEARCH["Search & Discovery Service<br/>(Geo Query Builder, Ranking Re-ranker)"]
+        MS_RESERVE["Reservation & Hold Service<br/>(Date Range Locks, Inventory Availability)"]
+        MS_PRICE["Dynamic Pricing Engine<br/>(Seasonal Rules, Currency Conversion)"]
+        MS_PAYMENT["Payments Service<br/>(PCI-DSS Isolated Vault, Stripe Tokenization)"]
+        MS_REVIEW["Reviews & Ratings Service<br/>(Category Scores, Host Feedback)"]
+        MS_MEDIA["Media Transcoding Service<br/>(Asynchronous Image/Video Processing)"]
+        MS_NOTIF["Notifications Service<br/>(Push, SMS, Email Fan-out)"]
+    end
+
+    %% LAYER 4: POLYGLOT STORAGE & CACHING TIER
+    subgraph L4["4. POLYGLOT STORAGE & CACHING TIER"]
+        PG_SHARD["PostgreSQL Cluster (Sharded by Geo-Region)<br/>Multi-AZ Primaries + PgBouncer Read Replicas"]
+        REDIS_CLUSTER["Redis Cluster Tier<br/>(Hot Listing Cache, Sessions, Redlock Distributed Locks)"]
+        S3_MEDIA["Object Storage (AWS S3 / GCS)<br/>Raw Photo Storage & Lifecycle Archival"]
+        CASSANDRA_CHAT["Cassandra / DynamoDB<br/>(High-Write Inbox Messaging & Audit Logs)"]
+    end
+
+    %% LAYER 5: SEARCH ENGINE & CDC PIPELINE
+    subgraph L5["5. SEARCH ENGINE & CDC PIPELINE"]
+        ES_CLUSTER["Elasticsearch / OpenSearch Cluster<br/>(Geo-Spatial Bounding Boxes & Full-Text Indices)"]
+        CDC_DEBEZIUM["Debezium Change Data Capture (CDC)<br/>(Streaming Postgres WAL to Kafka)"]
+    end
+
+    %% LAYER 6: ASYNC EVENT BUS & SAGA ORCHESTRATION
+    subgraph L6["6. ASYNC EVENT BUS & SAGA ORCHESTRATION"]
+        KAFKA_BUS["Apache Kafka Event Backbone<br/>(High-Throughput Partitioned Event Streams)"]
+        SAGA_ORCH["Booking Saga Orchestrator<br/>(Hold -> Auth -> Charge -> Confirm + Compensating Actions)"]
+    end
+
+    %% LAYER 7: KUBERNETES INFRASTRUCTURE & DEPLOYMENT
+    subgraph L7["7. INFRASTRUCTURE & DEPLOYMENT LAYER"]
+        K8S_EKS["Kubernetes EKS Multi-Region Active-Active<br/>(HPA Pod Autoscaling & KEDA Queue Scaling)"]
+        ARGOCD["ArgoCD GitOps Pipeline<br/>(Canary & Blue-Green Rollouts)"]
+        TERRAFORM["Terraform IaC<br/>(Immutable Multi-Region Cloud Provisioning)"]
+    end
+
+    %% LAYER 8: OBSERVABILITY & OPERATIONS
+    subgraph L8["8. OBSERVABILITY & OPERATIONS LAYER"]
+        OTEL["OpenTelemetry Distributed Tracing<br/>(End-to-End Request Context Propagation)"]
+        PROM_GRAF["Prometheus Metrics & Grafana Dashboards<br/>(SLO / SLA Burn Rate Tracking)"]
+        DATADOG["Datadog / Sentry Real-Time Error Tracking"]
+    end
+
+    %% LAYER 9: SECURITY & COMPLIANCE
+    subgraph L9["9. SECURITY & COMPLIANCE LAYER"]
+        PCI_VAULT["PCI-DSS Level 1 Isolated Vault<br/>Tokenized Card Processing"]
+        MTLS_MESH["Istio Service Mesh mTLS<br/>Zero-Trust Service-to-Service Encryption"]
+        VAULT_SECRETS["HashiCorp Vault<br/>Dynamic Secrets & Key Management"]
+    end
+
+    %% DATA & REQUEST FLOW ARROWS
+    U_WEB --> WAF_EDGE
+    U_APP --> WAF_EDGE
+    WAF_EDGE --> CDN
+    CDN -->|Static HTML / ISR Revalidation| U_WEB
+    U_WEB -->|Media Assets| IMG_CDN
+    IMG_CDN --> S3_MEDIA
+
+    WAF_EDGE -->|API Requests| GW
+    GW --> BFF_WEB
+    GW --> BFF_MOBILE
+
+    BFF_WEB -->|GraphQL Federation| MS_LISTING
+    BFF_WEB --> MS_SEARCH
+    BFF_WEB --> MS_RESERVE
+    BFF_WEB --> MS_PAYMENT
+
+    MS_LISTING --> PG_SHARD
+    MS_LISTING --> REDIS_CLUSTER
+
+    MS_RESERVE --> REDIS_CLUSTER
+    MS_RESERVE --> PG_SHARD
+
+    PG_SHARD -.->|WAL Logs| CDC_DEBEZIUM
+    CDC_DEBEZIUM --> KAFKA_BUS
+    KAFKA_BUS --> ES_CLUSTER
+    MS_SEARCH --> ES_CLUSTER
+
+    MS_PAYMENT --> PCI_VAULT
+    SAGA_ORCH --> KAFKA_BUS
+    MS_MEDIA --> S3_MEDIA
+
+    MS_LISTING -.-> OTEL
+    MS_SEARCH -.-> OTEL
+    MS_RESERVE -.-> OTEL
+    MS_PAYMENT -.-> OTEL
+
+    K8S_EKS -.->|Orchestrates| L3
+    MTLS_MESH -.->|Secures Communications| L3
