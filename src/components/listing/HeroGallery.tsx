@@ -85,24 +85,30 @@ export default function HeroGallery() {
 
             {/* Show all photos button */}
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 openPhotoTour(0);
               }}
-              className="absolute bottom-4 right-4 z-10 flex items-center gap-2 bg-white border border-neutral-300 shadow-sm px-3.5 py-2 rounded-lg text-xs font-semibold text-neutral-900 hover:bg-neutral-50 active:scale-95 transition-all"
+              className="absolute bottom-4 right-4 z-10 flex items-center gap-2 bg-white border border-neutral-900 shadow-sm px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-900 hover:bg-neutral-100 active:scale-95 transition-all cursor-pointer"
               aria-label="Show all photos"
             >
-              {/* Airbnb grid icon — 4 dots like ⊞ */}
-              <svg
-                viewBox="0 0 16 16"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                role="presentation"
-                focusable="false"
-                className="w-4 h-4"
-              >
-                <path d="M3 3h4v4H3V3zm6 0h4v4H9V3zM3 9h4v4H3V9zm6 0h4v4H9V9z" />
-              </svg>
+              {/* Airbnb exact 9-dot grid SVG icon */}
+              <span className="w-3.5 h-3.5 shrink-0 block">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  role="presentation"
+                  focusable="false"
+                  style={{ display: "block", height: "100%", width: "100%", fill: "currentColor" }}
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M3 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"
+                  />
+                </svg>
+              </span>
               <span>Show all photos</span>
             </button>
           </div>
@@ -119,12 +125,25 @@ export default function HeroGallery() {
           className="object-cover"
         />
         <button
+          type="button"
           onClick={() => openPhotoTour(0)}
-          className="absolute bottom-4 right-4 z-10 flex items-center gap-2 bg-white border border-neutral-300 shadow-sm px-3.5 py-2 rounded-lg text-xs font-semibold text-neutral-900"
+          className="absolute bottom-4 right-4 z-10 flex items-center gap-2 bg-white border border-neutral-900 shadow-sm px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-900 hover:bg-neutral-100 transition-all cursor-pointer"
         >
-          <svg viewBox="0 0 16 16" className="w-4 h-4">
-            <path d="M3 3h4v4H3V3zm6 0h4v4H9V3zM3 9h4v4H3V9zm6 0h4v4H9V9z" />
-          </svg>
+          <span className="w-3.5 h-3.5 shrink-0 block">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              role="presentation"
+              focusable="false"
+              style={{ display: "block", height: "100%", width: "100%", fill: "currentColor" }}
+            >
+              <path
+                fillRule="evenodd"
+                d="M3 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"
+              />
+            </svg>
+          </span>
           <span>Show all photos</span>
         </button>
       </div>
