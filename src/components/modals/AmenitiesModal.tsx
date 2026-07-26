@@ -165,19 +165,28 @@ export default function AmenitiesModal() {
                     key={item.name}
                     className={`flex items-center gap-4 ${!item.available ? "opacity-40" : ""}`}
                   >
-                    {/* Generic amenity icon placeholder */}
-                    <svg
-                      className={`w-6 h-6 shrink-0 ${!item.available ? "text-neutral-400" : "text-neutral-800"}`}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                    >
-                      <rect x="3" y="3" width="7" height="7" rx="1" />
-                      <rect x="14" y="3" width="7" height="7" rx="1" />
-                      <rect x="3" y="14" width="7" height="7" rx="1" />
-                      <rect x="14" y="14" width="7" height="7" rx="1" />
-                    </svg>
+                    {/* Category-matched amenity SVG icon */}
+                    <div className={`w-6 h-6 shrink-0 flex items-center justify-center ${!item.available ? "text-neutral-400" : "text-neutral-800"}`}>
+                      {item.name.includes("Wifi") ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01" /></svg>
+                      ) : item.name.includes("Kitchen") || item.name.includes("Fridge") || item.name.includes("Freezer") || item.name.includes("Microwave") || item.name.includes("Kettle") || item.name.includes("Coffee") || item.name.includes("Toaster") || item.name.includes("Cooker") ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6"><path d="M3 19h18M5 19V7a2 2 0 012-2h10a2 2 0 012 2v12M9 19v-4a1 1 0 011-1h4a1 1 0 011 1v4" /></svg>
+                      ) : item.name.includes("TV") ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+                      ) : item.name.includes("Air conditioning") || item.name.includes("fan") ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6"><path d="M12 12c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5-1.5.672-1.5 1.5.672 1.5 1.5 1.5z" fill="currentColor" stroke="none"/><path d="M12 2C9 2 7 4 7 7c0 1.66.67 3.16 1.75 4.25"/><path d="M22 12c0-3-2-5-5-5-1.66 0-3.16.67-4.25 1.75"/><path d="M12 22c3 0 5-2 5-5 0-1.66-.67-3.16-1.75-4.25"/><path d="M2 12c0 3 2 5 5 5 1.66 0 3.16-.67 4.25-1.75"/></svg>
+                      ) : item.name.includes("Pool") ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6"><path d="M2 12h20M7 4v16M12 4v16M17 4v16" /></svg>
+                      ) : item.name.includes("Hot tub") ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 7.3 7 6c-.29 1.3-1.14 2.8-2.29 3.06C3.57 10 3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0014 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 01-11.91 4.97"/></svg>
+                      ) : item.name.includes("parking") ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3M17 21v-6M14 18h6M7 9h4" /></svg>
+                      ) : item.name.includes("alarm") ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M9 12h6M12 9v6" /></svg>
+                      )}
+                    </div>
                     <span
                       className={`text-sm ${!item.available ? "line-through text-neutral-400" : "text-neutral-800"}`}
                     >

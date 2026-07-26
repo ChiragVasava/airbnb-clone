@@ -32,61 +32,93 @@ export default function LightboxModal() {
     if (!lightboxOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Stop propagation so the Photo Tour's Escape handler doesn't fire
+      e.stopPropagation();
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") handlePrev();
       if (e.key === "ArrowRight") handleNext();
     };
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    // Use capture phase to intercept before Photo Tour's listener
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
   }, [lightboxOpen, closeLightbox, handleNext, handlePrev]);
 
   if (!lightboxOpen) return null;
 
   const currentPhoto = listingData.photos[lightboxIndex];
+  // Extract room name from photo alt text or room property
+  const roomName = currentPhoto.room || "";
 
   return (
+    /* Full-screen white overlay — matches reference exactly */
     <div
-      onClick={closeLightbox}
-      className="fixed inset-0 z-[60] bg-black/95 text-white flex flex-col justify-between p-4 md:p-8 animate-in fade-in duration-200 select-none"
+      className="fixed inset-0 z-[70] bg-white flex flex-col select-none"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo viewer"
     >
-      {/* Top Bar */}
-      <div className="flex items-center justify-between z-10">
+      {/* Top Bar: grid icon left, room name center, counter + close right */}
+      <div className="flex items-center justify-between px-6 py-4 shrink-0">
+        {/* Left: grid/thumbnails icon (matches reference top-left ⊞) */}
         <button
           onClick={closeLightbox}
-          className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+          className="p-2 rounded-full hover:bg-neutral-100 transition-colors"
           aria-label="Close photo viewer"
         >
-          <X className="w-5 h-5 text-white" />
+          <svg
+            viewBox="0 0 16 16"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
+            className="w-5 h-5 text-neutral-900"
+          >
+            <path d="M3 3h4v4H3V3zm6 0h4v4H9V3zM3 9h4v4H3V9zm6 0h4v4H9V9z" />
+          </svg>
         </button>
 
-        <span className="text-sm font-semibold tracking-wider text-white/90">
-          {lightboxIndex + 1} / {totalPhotos}
+        {/* Center: Room name */}
+        <span className="text-sm font-semibold text-neutral-900 tracking-normal">
+          {roomName}
         </span>
 
-        <div className="w-9" />
+        {/* Right: counter + close */}
+        <div className="flex items-center gap-3">
+          <span className="text-sm font-normal text-neutral-700">
+            {lightboxIndex + 1} of {totalPhotos}
+          </span>
+          <button
+            onClick={closeLightbox}
+            className="p-2 rounded-full hover:bg-neutral-100 transition-colors"
+            aria-label="Close"
+          >
+            <X className="w-5 h-5 text-neutral-900" />
+          </button>
+        </div>
       </div>
 
-      {/* Center Image View & Navigation */}
-      <div className="relative flex-1 flex items-center justify-between max-w-6xl mx-auto w-full my-4">
+      {/* Main image area with absolute positioned arrows at far screen edges */}
+      <div className="relative flex-1 flex items-center justify-center overflow-hidden">
+        {/* Previous arrow — far left edge */}
         <button
           onClick={handlePrev}
-          className="p-3 rounded-full bg-white/10 border border-white/20 hover:bg-white/20 transition-transform active:scale-95 shrink-0 z-20"
+          className="absolute left-4 z-10 p-2.5 rounded-full border border-neutral-300 bg-white hover:bg-neutral-50 shadow-sm transition-all active:scale-95"
           aria-label="Previous photo"
         >
-          <ChevronLeft className="w-7 h-7 text-white" />
+          <ChevronLeft className="w-5 h-5 text-neutral-800" />
         </button>
 
-        <div className="relative flex-1 h-[70vh] mx-4 flex items-center justify-center">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={lightboxIndex}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.15 }}
-              className="relative w-full h-full"
-            >
+        {/* Image */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={lightboxIndex}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.12 }}
+            className="relative w-full h-full max-w-4xl mx-auto px-16"
+          >
+            <div className="relative w-full h-full">
               <Image
                 src={currentPhoto.src}
                 alt={currentPhoto.alt}
@@ -94,24 +126,18 @@ export default function LightboxModal() {
                 priority
                 className="object-contain"
               />
-            </motion.div>
-          </AnimatePresence>
-        </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
 
+        {/* Next arrow — far right edge */}
         <button
           onClick={handleNext}
-          className="p-3 rounded-full bg-white/10 border border-white/20 hover:bg-white/20 transition-transform active:scale-95 shrink-0 z-20"
+          className="absolute right-4 z-10 p-2.5 rounded-full border border-neutral-300 bg-white hover:bg-neutral-50 shadow-sm transition-all active:scale-95"
           aria-label="Next photo"
         >
-          <ChevronRight className="w-7 h-7 text-white" />
+          <ChevronRight className="w-5 h-5 text-neutral-800" />
         </button>
-      </div>
-
-      {/* Caption Footer */}
-      <div className="text-center py-2 z-10">
-        <p className="text-sm font-normal text-white/80 max-w-xl mx-auto">
-          {currentPhoto.alt}
-        </p>
       </div>
     </div>
   );

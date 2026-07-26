@@ -15,10 +15,10 @@ export default function Logo({ className = "" }: LogoProps) {
       <Image
         src="/logo/airbnb-logo.svg"
         alt="Airbnb"
-        width={103}
-        height={32}
+        width={120}
+        height={36}
         priority
-        style={{ width: "103.4px", height: "32px" }}
+        style={{ width: "120px", height: "36px" }}
         className="object-contain"
       />
     </Link>

@@ -150,7 +150,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="bg-neutral-900 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-medium animate-bounce"
+            className="bg-neutral-900 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-medium"
+            style={{
+              animation: "slideUpFadeIn 0.3s ease-out forwards",
+            }}
           >
             {toast.text}
           </div>

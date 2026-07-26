@@ -109,8 +109,11 @@ export default function HostSection() {
         <div className="flex items-start gap-4">
           <div className="shrink-0 mt-0.5">
             <svg className="w-6 h-6 text-neutral-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <line x1="12" y1="2" x2="12" y2="22"/>
-              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              <path d="M12 12c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5-1.5.672-1.5 1.5.672 1.5 1.5 1.5z" fill="currentColor" stroke="none"/>
+              <path d="M12 2C9 2 7 4 7 7c0 1.66.67 3.16 1.75 4.25"/>
+              <path d="M22 12c0-3-2-5-5-5-1.66 0-3.16.67-4.25 1.75"/>
+              <path d="M12 22c3 0 5-2 5-5 0-1.66-.67-3.16-1.75-4.25"/>
+              <path d="M2 12c0 3 2 5 5 5 1.66 0 3.16-.67 4.25-1.75"/>
             </svg>
           </div>
           <div>

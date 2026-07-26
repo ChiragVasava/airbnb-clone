@@ -60,14 +60,14 @@ export default function Header() {
     <header className="sticky top-0 z-40 bg-white border-b border-neutral-200 transition-all">
       {/* Normal Main Header */}
       {!showScrollNav ? (
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+        <div className="w-full px-6 md:px-10 lg:px-16 xl:px-20 h-20 flex items-center justify-between gap-4">
           <Logo />
           <SearchBar />
           <UserMenu />
         </div>
       ) : (
         /* Secondary Sticky Navbar on Scroll (Matching Navbar - 2.png) */
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between animate-in fade-in duration-200">
+        <div className="w-full px-6 md:px-10 lg:px-16 xl:px-20 h-20 flex items-center justify-between animate-in fade-in duration-200">
           {/* Left Navigation Tabs */}
           <nav className="flex items-center gap-8 text-sm font-semibold text-neutral-800">
             <button
@@ -126,7 +126,7 @@ export default function Header() {
 
             <button
               onClick={() => showToast("Reservation initiated!")}
-              className="bg-[#E51E54] hover:bg-[#D70466] text-white px-6 py-3 rounded-xl font-semibold text-sm transition-all shadow-sm hover:shadow"
+              className="bg-[#E51E54] hover:bg-[#D70466] text-white px-8 py-3 rounded-full font-semibold text-sm transition-all shadow-sm hover:shadow"
             >
               Reserve
             </button>

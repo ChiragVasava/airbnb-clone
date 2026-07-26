@@ -8,7 +8,7 @@ import { listingData, roomCategories } from "@/lib/mockData";
 import LightboxModal from "./LightboxModal";
 
 export default function PhotoTourModal() {
-  const { tourOpen, tourIndex, closePhotoTour, openLightbox, showToast, isSaved, toggleSaved } = useApp();
+  const { tourOpen, tourIndex, closePhotoTour, openLightbox, showToast, isSaved, toggleSaved, lightboxOpen } = useApp();
 
   const [activeCategory, setActiveCategory] = useState<string>(roomCategories[0]?.name || "");
   const modalRef = useRef<HTMLDivElement>(null);
@@ -48,15 +48,15 @@ export default function PhotoTourModal() {
     };
   }, [tourOpen, tourIndex]);
 
-  // Handle escape key
+  // Handle escape key — only close Photo Tour if Lightbox is NOT open
   useEffect(() => {
     if (!tourOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closePhotoTour();
+      if (e.key === "Escape" && !lightboxOpen) closePhotoTour();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [tourOpen, closePhotoTour]);
+  }, [tourOpen, closePhotoTour, lightboxOpen]);
 
   if (!tourOpen) return null;
 
@@ -124,7 +124,7 @@ export default function PhotoTourModal() {
               <div className="relative w-20 h-14 rounded-lg overflow-hidden bg-neutral-100 mb-1">
                 <Image src={cat.coverSrc} alt={cat.name} fill className="object-cover" />
               </div>
-              <span className={`text-xs font-semibold leading-tight max-w-[80px] text-left ${activeCategory === cat.name ? "text-[#E51E54]" : "text-neutral-700"}`}>
+              <span className={`text-xs font-semibold leading-tight max-w-[80px] text-left ${activeCategory === cat.name ? "text-neutral-900 underline underline-offset-2" : "text-neutral-600"}`}>
                 {cat.name}
               </span>
             </button>

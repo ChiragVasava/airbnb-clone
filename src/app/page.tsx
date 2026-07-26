@@ -16,6 +16,7 @@ import MeetHostSection from "@/components/listing/MeetHostSection";
 import ThingsToKnow from "@/components/listing/ThingsToKnow";
 import NearbyStays from "@/components/listing/NearbyStays";
 import StickyReserveCard from "@/components/listing/StickyReserveCard";
+import Footer from "@/components/footer/Footer";
 import PhotoTourModal from "@/components/modals/PhotoTourModal";
 import ShareModal from "@/components/modals/ShareModal";
 import AmenitiesModal from "@/components/modals/AmenitiesModal";
@@ -59,6 +60,9 @@ export default function Home() {
           <ThingsToKnow />
           <NearbyStays />
         </main>
+
+        {/* Footer */}
+        <Footer />
 
         {/* Modal Overlays */}
         <PhotoTourModal />

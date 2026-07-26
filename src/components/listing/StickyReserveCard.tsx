@@ -100,7 +100,7 @@ export default function StickyReserveCard() {
         {/* Reserve Button */}
         <button
           onClick={() => showToast("Reservation initiated!")}
-          className="w-full py-3.5 bg-[#E51E54] hover:bg-[#D70466] text-white font-bold text-base rounded-xl transition-all shadow-md active:scale-[0.99]"
+          className="w-full py-3.5 bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] hover:opacity-90 text-white font-semibold text-base rounded-full transition-all shadow-sm active:scale-[0.99]"
         >
           Reserve
         </button>

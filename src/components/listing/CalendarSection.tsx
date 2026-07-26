@@ -48,19 +48,19 @@ export default function CalendarSection() {
           </div>
 
           <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium">
-            <div className="col-span-3" />
+            <div className="col-span-4" />
             {daysOct.map((day) => {
-              const isSelected = day >= 18 && day <= 23;
               const isStartEnd = day === 18 || day === 23;
+              const isInRange = day > 18 && day < 23;
               return (
                 <button
                   key={day}
-                  className={`w-9 h-9 mx-auto rounded-full flex items-center justify-center transition-colors ${
+                  className={`w-9 h-9 mx-auto flex items-center justify-center transition-colors ${
                     isStartEnd
-                      ? "bg-neutral-900 text-white font-bold"
-                      : isSelected
-                      ? "bg-neutral-100 text-neutral-900 font-semibold"
-                      : "hover:bg-neutral-100 text-neutral-800"
+                      ? "bg-neutral-900 text-white font-bold rounded-full"
+                      : isInRange
+                      ? "bg-neutral-100 text-neutral-900 font-semibold rounded-none"
+                      : "hover:bg-neutral-100 text-neutral-800 rounded-full"
                   }`}
                 >
                   {day}
