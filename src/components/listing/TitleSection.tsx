@@ -6,7 +6,7 @@ import { useApp } from "@/context/AppContext";
 import { motion } from "framer-motion";
 
 export default function TitleSection() {
-  const { isSaved, toggleSaved, setShareModalOpen } = useApp();
+  const { isSaved, toggleSaved, showToast } = useApp();
 
   return (
     <div className="pt-6 pb-4">
@@ -17,7 +17,7 @@ export default function TitleSection() {
 
         <div className="flex items-center gap-3">
           <button
-            onClick={() => setShareModalOpen(true)}
+            onClick={() => showToast("Share clicked")}
             className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-neutral-800 rounded-lg hover:bg-neutral-100 underline underline-offset-4 transition-colors"
           >
             <Share className="w-4 h-4" />
