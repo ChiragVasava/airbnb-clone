@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# reference folders
+Playpower-Labs-Assignment_-Airbnb-Clone-App-main/
+*.pdf
+
