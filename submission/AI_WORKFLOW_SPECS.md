@@ -1,4 +1,4 @@
-# Modern AI Workflow & Subagent Governance Specification
+# Modern AI Workflow & Subagent Governance Specification (Codebase-Grounded)
 
 ## Overview
 This document specifies the AI-native workflow, subagent configurations, and automated verification loops used to construct Chirag Vasava's Airbnb Clone application.
@@ -21,8 +21,8 @@ This document specifies the AI-native workflow, subagent configurations, and aut
 +--------------------+      +--------------------+      +--------------------+
 ```
 
-1. **Planner Agent**: Manages system design, React state isolation, and component hierarchy.
-2. **Browser Subagent**: Conducts visual DOM audits on `localhost:3000` comparing padding, typography, hover effects, and modal transitions against the reference site.
+1. **Planner Agent**: Manages React component architecture, `AppContext` state isolation, and design token integration.
+2. **Browser Subagent**: Conducts visual DOM audits on `localhost:3000` comparing padding, typography, hover effects, and modal transitions against the reference site (`https://airbnb-clone-umber-two.vercel.app`).
 3. **CLI Verification Loop**: Executes non-blocking background builds (`npm run build`) and git sync tasks without interrupting UI workflows.
 
 ---
