@@ -11,57 +11,57 @@ export const roomCategories: RoomCategoryInfo[] = [
   {
     name: "Living room 1",
     amenitiesText: "Sofa · Air conditioning · Ceiling fan · TV",
-    coverSrc: "/assets/File02.jpeg",
+    coverSrc: "/assets/Living room 1/1.jpg",
     photoCount: 3,
   },
   {
     name: "Living room 2",
     amenitiesText: "Ceiling fan · Hot tub",
-    coverSrc: "/assets/File04.jpeg",
+    coverSrc: "/assets/Living room 2/File02.jpeg",
     photoCount: 7,
   },
   {
     name: "Full kitchen",
     amenitiesText:
       "Freezer · Fridge · Blender · Cooker · Cooking basics · Kettle · Microwave · Toaster · Wine glasses · Coffee · Crockery and cutlery",
-    coverSrc: "/assets/File36.jpeg",
+    coverSrc: "/assets/Full Kitchen/imgi_42_56c44812-52c0-4481-90d8-101ec1f34c7a-D8YM_FVx.jpg",
     photoCount: 2,
   },
   {
     name: "Bedroom",
     amenitiesText:
       "Double bed · Air conditioning · Bed linen · Ceiling fan · Clothes storage · Cot · Hangers · Iron · Room-darkening blinds · Cleaning available during stay · Cleaning products · Long-term stays allowed · Private entrance · Wifi",
-    coverSrc: "/assets/File05.jpeg",
+    coverSrc: "/assets/Bedroom/1.jpeg",
     photoCount: 6,
   },
   {
     name: "Full bathroom",
     amenitiesText: "Hairdryer · Hot water · Shampoo · Shower gel",
-    coverSrc: "/assets/File06.jpeg",
+    coverSrc: "/assets/Full Bathroom/1.jpg",
     photoCount: 1,
   },
   {
     name: "Gym",
     amenitiesText: "Air conditioning · Gym · Exercise equipment · Ceiling fan",
-    coverSrc: "/assets/File30.jpeg",
+    coverSrc: "/assets/Gym/1.jpg",
     photoCount: 5,
   },
   {
     name: "Exterior",
     amenitiesText: "",
-    coverSrc: "/assets/File31.jpeg",
+    coverSrc: "/assets/Exterior/1.jpg",
     photoCount: 6,
   },
   {
     name: "Pool",
     amenitiesText: "Pool",
-    coverSrc: "/assets/File32.jpeg",
+    coverSrc: "/assets/Pool/1.jpg",
     photoCount: 3,
   },
   {
     name: "Additional photos",
     amenitiesText: "",
-    coverSrc: "/assets/File33.jpeg",
+    coverSrc: "/assets/Additional Photos/1.jpg",
     photoCount: 10,
   },
 ];
